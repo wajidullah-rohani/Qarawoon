@@ -21,7 +21,8 @@
       --text: #f3f0e9;
       --muted: #aaa49a;
       --border: rgba(214,173,85,.25);
-      --shadow: 0 12px 35px rgba(0,0,0,.3);
+      --shadow: 0 12px 35px rgba(0,0,0,.35);
+      --shadow-3d: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(240,210,140,.18);
       --poem-size: 16px;
     }
 
@@ -38,7 +39,10 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(214,173,85,.07), transparent 35%),
+        radial-gradient(circle at 15% 90%, rgba(240,210,140,.05), transparent 35%),
+        var(--bg);
       color: var(--text);
       font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
       font-size: 16px;
@@ -58,6 +62,7 @@
       --muted: #686057;
       --border: rgba(120,85,28,.22);
       --shadow: 0 12px 35px rgba(0,0,0,.08);
+      --shadow-3d: 0 16px 32px rgba(120,85,28,.12), inset 0 1px 0 rgba(255,255,255,.8);
     }
 
     button, input, textarea, select {
@@ -83,6 +88,25 @@
       display: none !important;
     }
 
+    /* 3D Graphic Depth Utilities */
+    .depth-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--gold2);
+    }
+
     /* Welcome screen */
     #welcome-screen {
       min-height: 100vh;
@@ -91,10 +115,11 @@
       justify-content: center;
       padding: 25px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(214,173,85,.13), transparent 45%),
+        radial-gradient(circle at 50% 35%, rgba(214,173,85,.15), transparent 48%),
         var(--bg);
       text-align: center;
       position: relative;
+      perspective: 1200px;
     }
 
     .welcome-card {
@@ -102,13 +127,13 @@
       padding: 45px 25px;
       border: 1px solid var(--border);
       border-radius: 24px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
+      box-shadow: var(--shadow-3d);
     }
 
     .welcome-symbol {
-      width: 90px;
-      height: 90px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto 20px;
       border: 2px solid var(--gold);
       border-radius: 50%;
@@ -116,12 +141,15 @@
       place-items: center;
       color: var(--gold);
       font-size: 40px;
+      box-shadow: 0 0 28px rgba(214,173,85,.22), inset 0 0 16px rgba(214,173,85,.12);
+      transform: translateZ(20px);
     }
 
     .welcome-card h1 {
       color: var(--gold);
       font-size: clamp(35px, 8vw, 55px);
       margin-bottom: 8px;
+      text-shadow: 0 4px 18px rgba(214,173,85,.2);
     }
 
     .welcome-card p {
@@ -132,12 +160,13 @@
     /* Buttons */
     .gold-button {
       border: 1px solid var(--gold);
-      background: var(--gold);
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
       color: #17130c;
       border-radius: 12px;
       padding: 11px 24px;
       font-weight: bold;
       transition: .2s;
+      box-shadow: 0 6px 18px rgba(214,173,85,.22);
     }
 
     .gold-button:hover {
@@ -155,7 +184,20 @@
     }
 
     .outline-button:hover {
-      background: rgba(214,173,85,.1);
+      background: rgba(214,173,85,.12);
+    }
+
+    .danger-button {
+      background: rgba(185, 45, 45, .14);
+      color: #ff8a8a;
+      border: 1px solid rgba(255, 110, 110, .45);
+      border-radius: 12px;
+      padding: 9px 16px;
+      transition: .2s;
+    }
+
+    .danger-button:hover {
+      background: rgba(185, 45, 45, .28);
     }
 
     /* Header */
@@ -165,7 +207,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      box-shadow: 0 6px 24px rgba(0,0,0,.18);
     }
 
     .header-inner {
@@ -207,6 +249,7 @@
       font-size: 19px;
       display: inline-grid;
       place-items: center;
+      box-shadow: inset 0 1px 0 rgba(240,210,140,.12);
     }
 
     /* Main */
@@ -214,6 +257,7 @@
       min-height: 75vh;
       padding: 28px 0 45px;
       overflow-x: hidden;
+      perspective: 1200px;
     }
 
     [data-page] {
@@ -258,6 +302,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       background: linear-gradient(145deg, var(--surface), var(--surface2));
+      box-shadow: var(--shadow-3d);
     }
 
     .hero h2 {
@@ -279,17 +324,16 @@
     .menu-card {
       min-height: 145px;
       padding: 22px 12px;
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 18px;
       color: var(--text);
       text-align: center;
-      transition: .2s;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
     }
 
     .menu-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px) rotateX(2deg);
       border-color: var(--gold);
     }
 
@@ -310,7 +354,7 @@
       margin-top: 5px;
     }
 
-    /* Category cards matching screenshot */
+    /* Category cards */
     .category-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -325,20 +369,18 @@
       gap: 16px;
       min-height: 108px;
       padding: 18px 22px;
-      background: var(--surface);
+      background: linear-gradient(155deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 16px;
       color: var(--text);
       text-align: right;
-      transition: .2s;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       width: 100%;
     }
 
     .category-card:hover {
       border-color: var(--gold);
-      background: var(--surface2);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .category-text {
@@ -368,11 +410,13 @@
       display: grid;
       place-items: center;
       background: var(--surface2);
+      border: 1px solid var(--border);
       border-radius: 14px;
       font-size: 30px;
+      box-shadow: inset 0 1px 0 rgba(240,210,140,.15);
     }
 
-    /* Poems inside selected category in matching clean cards (no icon, no number) */
+    /* Poems inside selected category */
     #category-view {
       margin-top: 12px;
       max-width: 100%;
@@ -412,10 +456,9 @@
       justify-content: center;
       border: 1px solid var(--border);
       border-radius: 16px;
-      background: var(--surface);
+      background: linear-gradient(155deg, var(--surface), var(--surface2));
       cursor: pointer;
-      transition: .2s;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       max-width: 100%;
       overflow: hidden;
       text-align: right;
@@ -424,7 +467,6 @@
 
     .poem-item:hover {
       border-color: var(--gold);
-      background: var(--surface2);
       transform: translateY(-2px);
     }
 
@@ -456,10 +498,10 @@
     #poem-reader {
       margin-top: 12px;
       padding: 25px 18px;
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       max-width: 100%;
     }
 
@@ -511,10 +553,10 @@
       max-width: 760px;
       margin: auto;
       padding: 25px;
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       text-align: center;
     }
 
@@ -526,6 +568,7 @@
       border: 3px solid var(--gold);
       margin: 0 auto 15px;
       display: block;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
     }
 
     #public-profile-name {
@@ -562,33 +605,34 @@
       display: block;
       padding: 15px;
       text-align: center;
-      background: var(--surface);
+      background: linear-gradient(150deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 13px;
       color: var(--gold);
-      transition: .2s;
+      box-shadow: var(--shadow-3d);
     }
 
     .social-link:hover {
       border-color: var(--gold);
-      background: var(--surface2);
+      transform: translateY(-2px);
     }
 
-    /* Feedback */
+    /* Feedback & Admin Forms */
     .form-card {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto 22px;
       padding: 22px;
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
     }
 
     .form-card label {
       display: block;
       color: var(--gold);
       margin: 12px 0 5px;
+      font-weight: 600;
     }
 
     .form-card input,
@@ -621,14 +665,81 @@
       font-size: 14px;
     }
 
+    /* Admin Panel Styling (Hidden from user menus) */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+
+    .admin-tab-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--gold);
+      color: #17130c;
+      font-weight: bold;
+      border-color: var(--gold);
+    }
+
+    .admin-poem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      margin-top: 10px;
+    }
+
+    .admin-poem-meta strong {
+      display: block;
+      color: var(--gold);
+    }
+
+    .admin-poem-meta small {
+      color: var(--muted);
+    }
+
+    .admin-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-entry {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .feedback-entry small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
     /* Statistics */
     .stats-card {
       padding: 25px;
-      background: var(--surface);
+      background: linear-gradient(160deg, var(--surface), var(--surface2));
       border: 1px solid var(--border);
       border-radius: 18px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
     }
 
     #total-poems {
@@ -696,7 +807,7 @@
         padding-top: 20px;
       }
 
-      .profile-card {
+      .profile-card, .form-card {
         padding: 18px;
       }
     }
@@ -716,11 +827,14 @@
     <div style="position:fixed;top:16px;right:16px;z-index:30;">
       <button class="icon-button" id="welcome-back-btn" type="button" title="شاته">←</button>
     </div>
-    <div class="welcome-card">
+    <div class="welcome-card depth-3d" data-tilt="true">
       <div class="welcome-symbol">✒</div>
       <h1>کړاوونه</h1>
       <p>د شعر، ادب او احساساتو کور</p>
       <p>د پښتو ادب یوې ځانګړې نړۍ ته ښه راغلاست</p>
+      <div style="margin-bottom:16px;">
+        <span class="offline-pill" id="offline-status-badge">⚡ افلاین چمتو</span>
+      </div>
       <button class="gold-button" id="start-app" type="button">کاریال ته ننوتل</button>
     </div>
   </section>
@@ -744,10 +858,10 @@
 
     <main class="container">
 
-      <!-- Main menu -->
+      <!-- Main menu (No admin option shown to regular users) -->
       <section data-page="main-menu" class="active-page">
 
-        <div class="hero">
+        <div class="hero depth-3d" data-tilt="true">
           <h2>کړاوونه</h2>
           <p>د پښتو شعر او ادب ادبي ټولګه</p>
           <p>دلته احساسات د الفاظو په ژبه خبرې کوي</p>
@@ -758,37 +872,37 @@
 
         <div class="menu-grid">
 
-          <button class="menu-card" data-open-page="poetry" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="poetry" type="button">
             <span class="menu-icon">📚</span>
             <strong>د شعرونو ټولګه</strong>
             <small>غزلونه، نظمونه او نور ادبي آثار</small>
           </button>
 
-          <button class="menu-card" data-open-page="about" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="about" type="button">
             <span class="menu-icon">✍️</span>
             <strong>زما پېژندنه</strong>
             <small>د لیکوال لنډه پېژندنه</small>
           </button>
 
-          <button class="menu-card" data-open-page="social" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="social" type="button">
             <span class="menu-icon">🌐</span>
             <strong>ټولنیزې اړیکې</strong>
             <small>لینکونه او د اړیکې لارې</small>
           </button>
 
-          <button class="menu-card" data-open-page="feedback" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="feedback" type="button">
             <span class="menu-icon">💬</span>
             <strong>نظرونه او وړاندیزونه</strong>
             <small>خپل نظر له موږ سره شریک کړئ</small>
           </button>
 
-          <button class="menu-card" data-open-page="statistics" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="statistics" type="button">
             <span class="menu-icon">📊</span>
             <strong>احصائیه</strong>
             <small>د ادبي ټولګې معلومات</small>
           </button>
 
-          <button class="menu-card" data-open-page="app-info" type="button">
+          <button class="menu-card depth-3d" data-tilt="true" data-open-page="app-info" type="button">
             <span class="menu-icon">ℹ️</span>
             <strong>د کاریال په اړه</strong>
             <small>د کړاوونه موخې او معلومات</small>
@@ -810,7 +924,7 @@
 
           <div class="category-grid">
 
-            <button class="category-card" data-category="غزل" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="غزل" type="button">
               <span class="category-text">
                 <strong>غزل</strong>
                 <small id="count-غزل">۰ شعرونه</small>
@@ -818,7 +932,7 @@
               <span class="category-icon">🌹</span>
             </button>
 
-            <button class="category-card" data-category="نظم" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="نظم" type="button">
               <span class="category-text">
                 <strong>نظم</strong>
                 <small id="count-نظم">۰ شعرونه</small>
@@ -826,7 +940,7 @@
               <span class="category-icon">📖</span>
             </button>
 
-            <button class="category-card" data-category="ماهیې" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="ماهیې" type="button">
               <span class="category-text">
                 <strong>ماهیې</strong>
                 <small id="count-ماهیې">۰ شعرونه</small>
@@ -834,7 +948,7 @@
               <span class="category-icon">🌙</span>
             </button>
 
-            <button class="category-card" data-category="ټپیزې" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="ټپیزې" type="button">
               <span class="category-text">
                 <strong>ټپیزې</strong>
                 <small id="count-ټپیزې">۰ شعرونه</small>
@@ -842,7 +956,7 @@
               <span class="category-icon">🎶</span>
             </button>
 
-            <button class="category-card" data-category="ټپې" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="ټپې" type="button">
               <span class="category-text">
                 <strong>ټپې</strong>
                 <small id="count-ټپې">۰ شعرونه</small>
@@ -850,7 +964,7 @@
               <span class="category-icon">🍃</span>
             </button>
 
-            <button class="category-card" data-category="بیتونه" type="button">
+            <button class="category-card depth-3d" data-tilt="true" data-category="بیتونه" type="button">
               <span class="category-text">
                 <strong>بیتونه</strong>
                 <small id="count-بیتونه">۰ شعرونه</small>
@@ -910,19 +1024,7 @@
           <h2 id="public-profile-name">واجدالله روحاني</h2>
           <p id="public-profile-father">د مامور صاحب مارزک زوی</p>
 
-          <div id="public-profile-bio">
-واجدالله روحاني، د مامور صاحب مارزک زوی، په ۱۳۸۲ هجري لمریز کال کې د وردګو ولایت د سیدآباد ولسوالۍ د منګلیو په کلي کې دې نړۍ ته سترګې پرانیستې دي. نوموړي خپلې لومړنۍ زده‌کړې د منګلیو په ابتدایه ښوونځي او د خپل کلي په جومات کې پیل کړې او وروسته یې د انصارالمؤمنین عالي لېسې د زده‌کړو دوره په بریالیتوب سره بشپړه کړه.
-
-روحاني په ۱۴۰۱ هجري لمریز کال کې د کانکور په ازموینه کې د لوړو نمرو په ترلاسه کولو سره د ننګرهار پوهنتون د عامه ادارې او پالیسۍ پوهنځي د عامه ادارې څانګې ته بریالی شو. نوموړي په ۱۴۰۴ کال کې د ابوبکر مسلکي اکاډمۍ څخه د انګلیسي ژبې د زده‌کړو سند هم ترلاسه کړ. نوموړی دا مهال د یاد پوهنځي د عامه ادارې څانګې د څلورم ټولګي برحاله محصل دی.
-
-د زده‌کړو او علمي بوختیاوو ترڅنګ، واجدالله روحاني له کوچنیوالي راهیسې له شعر، ادب او لیکوالۍ سره ځانګړې مینه او لېوالتیا لرلې ده. همدې ادبي ذوق او د کلمو له نړۍ سره ژورې مینې هغه د شعر لیکلو پر لور وهڅاوه. نوموړي په ۱۳۹۸ هجري لمریز کال کې په رسمي ډول د شعر ویلو او لیکلو بهیر پیل کړ او له هغه مهاله یې تر دې دمه ګڼ شمېر غزلونه، نظمونه، ماهیې او بیتونه پنځولي دي.
-
-د شعر او ادب له نړۍ سره د نوموړي ژوره مینه، د خپلو ادبي پنځونو د خوندي ساتلو احساس او له لوستونکو سره د خپلو اثارو د شریکولو لېوالتیا هغه دې ته وهڅاوه چې د «کړاوونه» په نوم ادبي کاریال رامنځته کړي. دا کاریال یوازې د شعرونو د راټولولو او خپرولو یوه وسیله نه ده، بلکې د نوموړي د ادبي هڅو، ذوق او پنځونو د خوندي ساتلو یو ځانګړی کور هم دی.
-
-د «کړاوونه» کاریال اساسي موخه د خپلو ادبي آثارو راټولول او خوندي کول، د شعر او ادب مینه‌والو ته د هغو د لاسرسي زمینه برابرول او د پښتو ژبې او ادب د ودې او پراختیا په برخه کې خپله ونډه ادا کول دي.
-
-روحاني هیله لري چې دا ادبي کاریال به د شعر او ادب د مینه‌والو لپاره د مطالعې یوه ګټوره سرچینه، د ادبي ذوق د روزنې او پیاوړتیا یو مناسب ځای او د پښتو شاعرۍ د مینه‌والو ترمنځ د اړیکې یوه اغېزمنه وسیله وګرځي؛ څو لوستونکي د شعرونو له رنګینو مفاهیمو او ژورو احساساتو څخه خوند واخلي او د خپل ادبي ذوق او مطالعې تنده پرې ماته کړي.
-          </div>
+          <div id="public-profile-bio"></div>
 
           <p id="public-profile-message"></p>
 
@@ -939,11 +1041,7 @@
         <h2 class="section-heading">ټولنیزې اړیکې</h2>
         <p class="section-subtitle">له لیکوال سره د اړیکې لارې</p>
 
-        <div id="public-social-links" class="social-list">
-          <a class="social-link" href="https://www.facebook.com/wajidullah.rohani" id="default-facebook" target="_blank" rel="noopener noreferrer">📘  Facebook</a>
-          <a class="social-link" href="https://www.tiktok.com/@wajidullahrohani" id="default-tiktok" target="_blank" rel="noopener noreferrer">🎵  TikTok</a>
-          <a class="social-link" href="https://wa.me/93783795384" id="default-whatsapp" target="_blank" rel="noopener noreferrer">💬  WhatsApp</a>
-        </div>
+        <div id="public-social-links" class="social-list"></div>
       </section>
 
       <!-- Feedback -->
@@ -1013,21 +1111,163 @@
         <div class="profile-card">
           <h3 style="color:var(--gold);margin-bottom:15px" id="app-info-title">کړاوونه؛ د شعر او ادب کور</h3>
 
-          <p id="app-info-desc">
-            کړاوونه یوه پښتو ادبي ټولګه ده چې موخه یې د شعرونو او ادبي اثارو
-            خوندي کول، تنظیمول او د ادب مینه‌والو ته وړاندې کول دي.
-          </p>
+          <p id="app-info-desc"></p>
 
-          <p style="margin-top:15px" id="app-info-creation">
-            په دې کاریال کې غزلونه، نظمونه، ماهیې، ټپیزې، ټپې او بیتونه
-            په جلا جلا برخو کې تنظیم شوي او د پښتو ژبې او ادب د خدمت په موخه جوړ شوي دي.
-          </p>
+          <p style="margin-top:15px" id="app-info-creation"></p>
 
           <p style="margin-top:15px;color:var(--gold)">
             د پښتو ژبې او ادب د ودې په هیله.
           </p>
         </div>
 
+      </section>
+
+      <!-- Secret Admin Route Section (Accessed ONLY via #admin or ?admin=1) -->
+      <section data-page="admin-portal">
+
+        <div class="page-actions">
+          <button class="outline-button" id="admin-exit-btn" type="button">← له مدیریت څخه وتل</button>
+        </div>
+
+        <h2 class="section-heading">د کاریال ځانګړی مدیریت</h2>
+        <p class="section-subtitle">یوازې مدیر ته د لاسرسي خوندي پینل</p>
+
+        <!-- Admin Login Box -->
+        <div id="admin-login-box" class="form-card">
+          <label for="admin-pass-input">د مدیر پټ رمز (Password)</label>
+          <input id="admin-pass-input" type="password" placeholder="پټ رمز دننه کړئ">
+          <div class="admin-actions-row" style="margin-top:15px;">
+            <button class="gold-button" id="admin-login-btn" type="button">ننوتل</button>
+          </div>
+          <p class="status-note" id="admin-login-status"></p>
+        </div>
+
+        <!-- Authenticated Admin Workspace -->
+        <div id="admin-dashboard" class="hidden">
+
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-admin-tab="poems" type="button">شعرونه (زیاتول / ایدیت / حذف)</button>
+            <button class="admin-tab-btn" data-admin-tab="profile" type="button">پېژندنه او ټولنیز لینکونه</button>
+            <button class="admin-tab-btn" data-admin-tab="feedbacks" type="button">نظرونه</button>
+            <button class="admin-tab-btn" data-admin-tab="backup" type="button">بیک اپ او امنیت</button>
+          </div>
+
+          <!-- Tab 1: Poems Manager -->
+          <div id="admin-tab-poems" class="form-card">
+            <h3 style="color:var(--gold);margin-bottom:10px;" id="admin-poem-form-title">نوی شعر اضافه کول</h3>
+
+            <label for="admin-poem-title">د شعر سرلیک</label>
+            <input id="admin-poem-title" type="text" placeholder="د شعر سرلیک ولیکئ">
+
+            <label for="admin-poem-category">کټګوري</label>
+            <select id="admin-poem-category">
+              <option value="غزل">غزل</option>
+              <option value="نظم">نظم</option>
+              <option value="ماهیې">ماهیې</option>
+              <option value="ټپیزې">ټپیزې</option>
+              <option value="ټپې">ټپې</option>
+              <option value="بیتونه">بیتونه</option>
+            </select>
+
+            <label for="admin-poem-body">د شعر متن</label>
+            <textarea id="admin-poem-body" placeholder="د شعر بشپړ متن ولیکئ..."></textarea>
+
+            <div class="admin-actions-row" style="margin-top:14px;">
+              <button class="gold-button" id="admin-save-poem-btn" type="button">شعر خوندي کول</button>
+              <button class="outline-button hidden" id="admin-cancel-edit-btn" type="button">لغوه کول</button>
+            </div>
+            <p class="status-note" id="admin-poem-status"></p>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:22px 0;">
+
+            <label for="admin-poem-filter">د شعرونو لټون او فلټر</label>
+            <input id="admin-poem-search" type="text" placeholder="د سرلیک یا متن له مخې وپلټئ...">
+            <select id="admin-poem-filter" style="margin-top:8px;">
+              <option value="ALL">ټولې کټګورۍ</option>
+              <option value="غزل">غزل</option>
+              <option value="نظم">نظم</option>
+              <option value="ماهیې">ماهیې</option>
+              <option value="ټپیزې">ټپیزې</option>
+              <option value="ټپې">ټپې</option>
+              <option value="بیتونه">بیتونه</option>
+            </select>
+
+            <div id="admin-poems-list"></div>
+          </div>
+
+          <!-- Tab 2: Profile & Social -->
+          <div id="admin-tab-profile" class="form-card hidden">
+            <h3 style="color:var(--gold);margin-bottom:10px;">د لیکوال پېژندنه او ټولنیزې اړیکې</h3>
+
+            <label for="admin-profile-name">نوم</label>
+            <input id="admin-profile-name" type="text">
+
+            <label for="admin-profile-father">د پلار نوم / نسب</label>
+            <input id="admin-profile-father" type="text">
+
+            <label for="admin-profile-image">د انځور لینک یا Data URL</label>
+            <input id="admin-profile-image" type="text" placeholder="1000084387.jpg یا data:image/...">
+
+            <label for="admin-profile-bio">ژوندلیک</label>
+            <textarea id="admin-profile-bio"></textarea>
+
+            <label for="admin-profile-message">ځانګړی پیغام</label>
+            <input id="admin-profile-message" type="text">
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;">
+
+            <label for="admin-social-fb">Facebook لینک</label>
+            <input id="admin-social-fb" type="text">
+
+            <label for="admin-social-tt">TikTok لینک</label>
+            <input id="admin-social-tt" type="text">
+
+            <label for="admin-social-wa">WhatsApp لینک</label>
+            <input id="admin-social-wa" type="text">
+
+            <label for="admin-social-yt">YouTube لینک</label>
+            <input id="admin-social-yt" type="text">
+
+            <label for="admin-social-other">نور لینک</label>
+            <input id="admin-social-other" type="text">
+
+            <div class="admin-actions-row" style="margin-top:15px;">
+              <button class="gold-button" id="admin-save-profile-btn" type="button">بدلونونه خوندي کول</button>
+            </div>
+            <p class="status-note" id="admin-profile-status"></p>
+          </div>
+
+          <!-- Tab 3: Feedbacks -->
+          <div id="admin-tab-feedbacks" class="form-card hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 style="color:var(--gold);">د کاروونکو نظرونه</h3>
+              <button class="danger-button" id="admin-clear-feedbacks-btn" type="button">ټول نظرونه پاکول</button>
+            </div>
+            <div id="admin-feedbacks-list"></div>
+          </div>
+
+          <!-- Tab 4: Backup & Security -->
+          <div id="admin-tab-backup" class="form-card hidden">
+            <h3 style="color:var(--gold);margin-bottom:10px;">بیک اپ او د رمز بدلون</h3>
+
+            <div class="admin-actions-row">
+              <button class="gold-button" id="admin-export-btn" type="button">بیک اپ (JSON) ډاونلوډ</button>
+              <button class="outline-button" id="admin-import-trigger-btn" type="button">بیک اپ (JSON) واردول</button>
+              <input id="admin-import-file" type="file" accept="application/json" class="hidden">
+            </div>
+            <p class="status-note" id="admin-backup-status"></p>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:20px 0;">
+
+            <label for="admin-new-pass">نوی پټ رمز</label>
+            <input id="admin-new-pass" type="password" placeholder="لږ تر لږه ۶ توري ولیکئ">
+            <div class="admin-actions-row" style="margin-top:12px;">
+              <button class="outline-button" id="admin-change-pass-btn" type="button">رمز بدلول</button>
+            </div>
+            <p class="status-note" id="admin-pass-status"></p>
+          </div>
+
+        </div>
       </section>
 
     </main>
@@ -1085,13 +1325,107 @@
 
     /**
      * @typedef {Object} NavStep
-     * @property {"welcome" | "main-menu" | "page" | "category" | "poem"} kind
+     * @property {"welcome" | "main-menu" | "page" | "category" | "poem" | "admin"} kind
      * @property {string} [page]
      * @property {string | null} [category]
      * @property {string | null} [poemId]
      */
 
-    const OFFLINE_CACHE_NAME = "karawona-offline-cache-v3";
+    const OFFLINE_CACHE_NAME = "karawona-offline-cache-v4";
+    const IDB_NAME = "KarawonaOfflineDB";
+    const IDB_VERSION = 1;
+    const IDB_STORE = "kv_store";
+
+    const DEFAULT_ADMIN_PASS = "Karawona@2026";
+
+    /**
+     * In-memory hydrated state backed automatically by IndexedDB + localStorage
+     */
+    const state = {
+      /** @type {PoemItem[]} */
+      poems: [],
+      /** @type {ProfileData} */
+      profile: null,
+      /** @type {SocialData} */
+      social: null,
+      /** @type {FeedbackItem[]} */
+      feedback: [],
+      /** @type {AppInfoData} */
+      appInfo: null,
+      adminAuthenticated: false,
+      editingPoemId: null
+    };
+
+    /**
+     * IndexedDB helper for permanent offline persistence
+     * @returns {Promise<IDBDatabase | null>}
+     */
+    function openKarawonaDB() {
+      return new Promise(function (resolve) {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = function () {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = function () {
+            resolve(req.result);
+          };
+          req.onerror = function () {
+            resolve(null);
+          };
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    /**
+     * @param {string} key
+     * @param {any} value
+     * @returns {Promise<void>}
+     */
+    async function idbSet(key, value) {
+      const db = await openKarawonaDB();
+      if (!db) return;
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          store.put(value, key);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    /**
+     * @param {string} key
+     * @returns {Promise<any>}
+     */
+    async function idbGet(key) {
+      const db = await openKarawonaDB();
+      if (!db) return undefined;
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(key);
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { resolve(undefined); };
+        } catch (err) {
+          resolve(undefined);
+        }
+      });
+    }
 
     /**
      * @param {number} size
@@ -1226,7 +1560,7 @@
       try {
         if ("caches" in window) {
           const cache = await caches.open(OFFLINE_CACHE_NAME);
-          const pageUrl = window.location.href.split("#")[0];
+          const pageUrl = window.location.href.split("#")[0].split("?")[0];
           const htmlSnapshot = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
           const resp = new Response(htmlSnapshot, {
             headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -1244,20 +1578,17 @@
         const swCode = `
           const CACHE_NAME = "${OFFLINE_CACHE_NAME}";
 
-          self.addEventListener("install", (/** @type {ExtendableEvent} */ event) => {
+          self.addEventListener("install", (event) => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(async (cache) => {
-                const urls = [self.registration.scope];
-                for (const u of urls) {
-                  try {
-                    await cache.add(u);
-                  } catch (e) {}
-                }
+                try {
+                  await cache.add(self.registration.scope);
+                } catch (e) {}
               }).then(() => self.skipWaiting())
             );
           });
 
-          self.addEventListener("activate", (/** @type {ExtendableEvent} */ event) => {
+          self.addEventListener("activate", (event) => {
             event.waitUntil(
               caches.keys().then((keys) =>
                 Promise.all(
@@ -1267,7 +1598,7 @@
             );
           });
 
-          self.addEventListener("fetch", (/** @type {FetchEvent} */ event) => {
+          self.addEventListener("fetch", (event) => {
             if (event.request.method !== "GET") return;
             const url = new URL(event.request.url);
             if (url.origin !== self.location.origin) return;
@@ -1302,7 +1633,7 @@
 
     setupWebAppManifestAndIcons();
 
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", async function () {
       /** @type {string[]} */
       const CATEGORIES = ["غزل", "نظم", "ماهیې", "ټپیزې", "ټپې", "بیتونه"];
 
@@ -2064,7 +2395,7 @@
           "id": "poem-1795525058830",
           "title": "اوښکې",
           "category": "غزل",
-          "body": "زما په مخکې اوښکې مه تویوه ته لالیه\nګوره نرۍ دی اوس وچوي زما زړه لالیه \n\nپه زړه کې دومره مې ساتلې درته مینه ده چې\nحیران یم څنګه یې بیان کړمه په خوله لالیه\n\nخوږو کتو د راله ژوند په سره تنور بدل دی \nپریږده سوزیږم دې راګوره تل خواږه لالیه \n\nتا رانه پوښتي وو چې څومره به وم ګران درباندې\nراشه اوس شګې د صحرا حسابوه لالیه \n\nزه چې هر څومره وم خفه ستا په یو غږ داسې شم\n لکه په اور باندې چې تویې کړې اوبه لالیه\n\nستا خوږه ژبه ستا خواږه الفاظ د جان او قربان\nواجد یې کړ ستي ستي لمبه لمبه لالیه \n\n1401/9/16\n08:47"
+          "body": "زما په مخکې اوښکې مه تویوه ته لالیه\nګوره نرۍ دی اوس وچوي زما زړه لالیه \n\nپه زړه کې دومره مې ساتلې درته مینه ده چې\nحیران یم څنګه یې بیان کړمه په خوله لالیه \n\nخوږو کتو د راله ژوند په سره تنور بدل دی \nپریږده سوزیږم دې راګوره تل خواږه لالیه \n\nتا رانه پوښتي وو چې څومره به وم ګران درباندې\nراشه اوس شګې د صحرا حسابوه لالیه \n\nزه چې هر څومره وم خفه ستا په یو غږ داسې شم\n لکه په اور باندې چې تویې کړې اوبه لالیه\n\nستا خوږه ژبه ستا خواږه الفاظ د جان او قربان\nواجد یې کړ ستي ستي لمبه لمبه لالیه \n\n1401/9/16\n08:47"
         },
         {
           "id": "poem-1795525045193",
@@ -2151,64 +2482,58 @@
           "body": "څه کهربا زړونه لکه تیږې دي دې خلکو \nهیڅ رحم یې نشته اِستمرار مې کړوي\n\nڅه اِبهامې لارې د دژوند ورته حیران یم\nڅنګه په بار بار او په تکرار مې کړوي \n\nهیڅ یې زړه کې نشته رقت ښکلي ظالمان دي\nهر ورځ شکنجه په اِستقرار مې کړوي \n\nزه یې د دیدن سایل راغلی یم درګاه ته \nنه راکوي دید یې سو ګوار مې کړوي \n\nڅه بد مې وو کړي بیا به نکوم توبه مینه\nومه واجد هره ورځ ترار مې کړوي \n\n1401/7/9\n09:34"
         },
         {
-          "id": "poem-1795524876340",
-          "title": "بیتونه",
-          "category": "بیتونه",
-          "body": "وجود کې مې اور بل وو خو لمبه ورپکې نه وه\nما داسې محبت وکړ مزه ورپکې نه وه \n\nما ستړې ستړې منډې که هر څومره پکې وکړې \nد ژوند سوزانده دښته وه چینه ورپکې نه وه\n\nد دې کال په اخره ورځ مې ټول دوستان حساب کړل\nنور ټول خلک پوره وو یو هغه ورپکې نه وه\n\n په درد پسې به بل درد وو په ویر پسې به بل ویر\nهیڅ نه ستړی کیدو غم هیڅ وقفه ورپکې نه وه"
-        },
-        {
-          "id": "poem-1795524863871",
-          "title": "بیت",
-          "category": "بیتونه",
-          "body": "ما ټول ځان ستا لپاره لکه شمع ایره ایره کړ\nخو ته لکه پتنګ غوندې په ما نشوې شیدا"
-        },
-        {
-          "id": "poem-1795524852660",
-          "title": "توره تیاره",
-          "category": "بیتونه",
-          "body": "توره تیاره ده په دیوال باندې تکیې لګوم\nلیونی شوی یم په ځان باندې مې خولې لګوم\n\nستا هیرول زما له توانه بیخي نشي نوره \nخدای پاک ته هره شپه اوږدې اوږدې سجدې لګوم\n\nله تانه وروسته مې د زړه کور ته راتلل منعه دي\nله تانه وروسته ورته غټې دروازې لګوم \n\nزه چې دریاد شمه ته ژاړې او که بل څه کوې\nزه خو د هر وختې په یاد باندې ډیوې لګوم \n\n1401/7/4\n06:47 دوشنبه ورز"
-        },
-        {
-          "id": "poem-1795524837469",
-          "title": "د ژوند چارې",
+          "id": "poem-1795524874787",
+          "title": "خوبونه",
           "category": "غزل",
-          "body": "چارې مې د ژوند کږې وږې روانې دي\nحق کې مې غلطې فیصلې روانې دي\n\nسترګې مې بې وسه د اسمان په لور نیولې دي\nاوښکې مې په مخ باندې تودې روانې دي\n\nهیلې یې مړې شوې لمدې سترګې په ژړا ځي\nنجونې د مکتب له دروازې روانې دي \n\nبیا څه په نازونو په زوَر زېِر راته لګیا یې \nبیا مې په تندي باندې خوَلې روانې دي\n\nزه ورته حیران ګورم عاجز یم ستا له وصفه\nګلې ستا په حُسن تبصرې روانې دي\n\nستا یاد مې زخمونو کې چړې وهي لګیا دی\nزَما له ستوني وګوره نارې روانې دي \n\nدید که د یار کړې سر دې په لاس کې تیار نیسه \nواجده اوس په یار باندې پَیرې روانې دي\n\n1401/7/1\n08:40 شنبه شپه"
+          "body": "چې وینم زه خوبونه نو ستا په نوم یې وینم\nچې کښم په ځان آیاتونه نو ستا په نوم یې کښم\n\nچې اخلم په لاس کې تسبې نو ستا د نوم ذکر کړم\nچې کوم په لاس دعاګانې نو ستا په نوم یې کوم\n\nچې پټې کړم سترګې په خوب د ناز کوم غوښتنه\nچې دې یادوم په زړګي نو په حسرت دې یادوم\n\nچې پورته کړم لاسونه د سوال په نیّت د رب در ته\nچې راځم درته په زاریو نو ډیر په مینه دې غواړم\n\nچې ښکلومه کوم د مینې رنګین یادګارونه\nچې د ستا په راتلو د لارې انتظار او اوږد مزل کوم\n\nچې ته نشته یې نو په بیلتون دې وژاړم، زړه تنګه شم\nچې زه واجد د ستا په غم کې ځان په ژړا، ژړا وژنم\n\n1401/7/8\n05:27"
         },
         {
-          "id": "poem-1795524825184",
-          "title": "بیتونه",
-          "category": "بیتونه",
-          "body": "هغه تش په نوم یاران اوس رانه تللي\nچې به ویل يې تر قیامته درسره یم\n\nخپل وجود راټولومه اوس لګیا یم \nلکه مات ګیلاس ټوک ټوک زره زره یم \n\nزما په دومره اشارو سر نه خلاصیګي\nته د ښار یې زه د کلي یم ساده یم \n\nچې هیچا ورته غوږ نه دی ایښی تللي\nد غریب سړي د خولې هغه ناره یم"
-        },
-        {
-          "id": "poem-1795524810106",
-          "title": "جیګرخون",
+          "id": "poem-1795524863664",
+          "title": "څوک",
           "category": "غزل",
-          "body": "یوازې ناست، فول جیګرخون، یم غم درون لالیه\nدرد دی د حــد، له دایـــــرې ، څـخه بیـــرون لالیه \n\nکه ته راځې، سد مې په تلـو، دی نور له سـره څخه \nشــوم دیــوانه، ګــد په جنـون، شـومه مجنون لالیه \n\nیمه مانده، ناست په صحــرا، ستا جستجــو کومــه \nپښـې مـې میـده، شـوې تاپسـې، ستـا په لټون لالیه \n\nدی زړه تنګـون، د ویـر ماښـام، ستـا د نشتون کلیزه \nمات مې دی زړه، راغلې تر خوله، له ځیګر خون لالیه\n\nغـم د غُـربت، ګـڼ مشـکلات، ستـا څخـه دُور ګـلابه \nزه تیـروم، لـه ګـړاو ډک، او سـخت ژونـدون لالیه \n\nلمر په لویدو، ماښام شروع، سترګې مې ډکې له نم\nایښـی مـې دی، سـر په زنګون، له زړه تنګون لالیه \n\nنیـولـی دی، واجـد لاسـو، کــې د عکسـونو البــوم \nکــوي ژړا، دیـه اختـه، پـه زړه چـودون لالیــه \n\n1401/6/14\n08:44 سه شنبه شپه"
+          "body": "څوک د زړه د درد په خبر دی یاره\nڅوک د دې دلتنګ نه خبر دی یاره\n\nزړه مې ستا په نوم د ګرو شوی دی\nڅوک د دې غوښتنو نه خبر دی یاره\n\nټول خلک په ځان باندې مست دي بوخت\nڅوک د چا په ژوند نه خبر دی یاره\n\nڅوک چې وژاړي نو وایي چې دروغ دي\nڅوک د زړه له شور نه خبر دی یاره\n\nڅوک چې په ژړا وي هغه خپل دی کنه\nڅوک د دې رازونو نه خبر دی یاره\n\nیو واجد دی چې د زړه غم یې خوري\nڅوک د دې ملنګ نه خبر دی یاره\n\n1401/7/7\n10:49"
         },
         {
-          "id": "poem-1795524799062",
-          "title": "انګوره جینۍ",
+          "id": "poem-1795524851185",
+          "title": "مثال",
           "category": "غزل",
-          "body": "یوه غیږه راکړه او نشه مې کړه انګورې جینۍ\nلږ مې در ټینګ کړه زما یخني کیږي مغرورې جینۍ\n\nدومره خوږه یې چې مثال به درته څه درکړمه \n دومره خوږه یې لکه شات لکه کجورې جینۍ \n\nغټې د سترګې دنګه ونه سپن رخسار لیونۍ\nخدای پاک درکړی دی ښایست لکه د حورې جینۍ\n\nچې مې له کله نه په تا باندې بایللی زړګی \nشوی د ښې ورځ په ارمان یمه ناسورې جینۍ\n\nچې په غصه کې په لاسو باندې خبرې کوې \nپه زړه چیچل کوې قربان قربان زمبورې جینۍ\n\nواجد ستا هجر کړ په مرګ باندې رضا ضدګرې\nهسې ظاهر باندې خندا کړي له مجبورې جینۍ\n\n1401/6/9\n08:10 پنجشنبه شپه"
+          "body": "لکه دې مړې شمعې غوندې د ژوندون شمعه مې ورو ورو کیږي\nلکه دې تږې ګل غوندې مې د وجود ګل پاڼې پاڼې کیږي\n\nلکه دې ړنګې کلا غوندې د زړه کلا مې دیوالونه لویږي\nلکه دې خزان وهلي پاڼې غوندې ارمانونه مې رژيږي\n\nلکه دې زړه کتاب غوندې د ژوند کتاب مې پاڼې، پاڼې کیږي\nلکه دې خوږې سندرې غوندې مې د عمر سندره ختمه کیږي\n\nلکه دې چاودلی غبرګ غوندې مې دا رنځور زړګی چاودنه کوي\nلکه دې سپینې واورې غوندې د هیلې واوره مې اوبه کیږي\n\nلکه دې نیمګړي سفر غوندې د ژوندون سفر مې لنډ راځي\nلکه دې واجد غوندې مې د مینې څراغ مړ، مړ کیږي\n\n1401/7/6\n07:53"
         },
         {
-          "id": "poem-1795524784552",
-          "title": "ښه نه یم",
+          "id": "poem-1795524838477",
+          "title": "لیونی",
           "category": "غزل",
-          "body": "له زړه څخه مې څک څک وینه څاڅي او ښه نه یم\nد غم له لاسه ویلې شوم څڅېږمه اوبه یم \n\nولاچې دومره غم په کاڼي هم ورشي ماتیږي \nد غره غوندې سیده ورته ولاړ چې یم دا زه یم \n\nته ماته په دروغو داسې مه وایه چې ستا یم \nد ټولې دنیا یم خو ګوره یاره دا ستا نه یم\n\nیادو د رانه وینې دي زبېښلې غم د دروند دی \nهجران د سکاره کړی یم بادیږمه ایره یم \n\nد ژوند کږو وږو یمه په ملا داسې مات کړی \nجوږیږم نه ټوټي ټوټي ویشتلې آینه یم \n\nواجد بلها خبري کړم راغونډې په خپل زړه کې\nخو ستا مخکې ګونګی شمه بې زړه بې اندازه یم \n\n1401/6/4\n08:46 شنبه شپه"
+          "body": "په لاره په کوڅه کې ګرزم او لیونی شوی یم\nزړه مې راڅخه تللی دی زه لیونی شوی یم\n\nټول خلک راته ګوري چې دا څنګه سړی دی\nپه خپلو خبرو خندم زه لیونی شوی یم\n\nاوښکې مې د سترګو لارې نه نیسي اوس نو\nغواړم چې د چا مخکې وژاړم لیونی شوی یم\n\nدا ټوله دنیا راته لکه دوزخ ښکاريګي\nڅه وکړم چې له دنیا وتښتم لیونی شوی یم\n\nزما په زړه کې اوس هم ستا نوم دی لیکل شوی\nغواړم چې دغه نوم هیر کړم لیونی شوی یم\n\nواجده داسې ښکاري چې عقل مې له لاسه ورکړ\nهیڅ شی مې نه دی یاد چې څه وکړم لیونی شوی یم\n\n1401/7/2\n06:34"
         },
         {
-          "id": "poem-1795524773084",
-          "title": "تصویرونه",
+          "id": "poem-1795524824808",
+          "title": "خفګان",
           "category": "غزل",
-          "body": "په خړ دیوال باندې راځوړند تصویرونه مې خوري\nراپسې شوي د کوټې ټول دیوالونه مې خوري \n\nتا چې وَیلی وو د خدای پامان ښه وخت ولرې \nستا هغه دوه وروستي نیمګړي مسیجونه مې خوري \n\nد جانان غم د غریبۍ پیغور زړه ډک له درده \nد بدن غوښې مې تویګي دا غمونه مې خوري \n\nیادګار د شته دی خو ته نشته یې عجب عذاب دی\nجانانه یوسه ستا راکړي یادګارونه مــــې خـــــوري\n\nمور وَیل زویه ورځ په ورځ د رنګ توریګي ولې؟\nځان سره ورو مې وویِل مورې شبګیـرونه مې خوري\n\nد ارمـانـونـو قتـل عـام مـې شـوی ډله پــــــراته \nد قـتل شـویـو ارمـانـونـو مــړه لاشـــونه مـې خـوري\n\nبې له یارانـو بې له تانه چــې تېـریګـي ګلــې\nد بل وطـن په ویـر لړلي ماښامـــونه مـې خـوري \n\nزهن کې راشي تا وَیل زه به یم ستا واجـــده \nستا د درواغـو ډک قـولونه او لفظــونه مـې خـوري\n\n1401/5/27\n12:19 پنچشنبې ورځ"
+          "body": "زړه مې ډیر په خفګان دی، نه پوهیږم چې څه وشول\nپه کوم حالت کې ګیر یم، نه پوهیږم چې څه وشول\n\nهغه خوشالی وه هغه خندا وه لکه د غرمې لمر\nچې ماښام شو توره تیاره شوه، نه پوهیږم چې څه وشول\n\nپه زړه کې مې څه درد دی چې نه پوهیږم چې څه شي دی\nاوښکې مې په سترګو کې ډنډ ولاړې دي، نه پوهیږم چې څه وشول\n\nته وې چې تل به ستا سره یم په خوښۍ په غمونو کې\nخو اوس دې مخ را واړاوه، نه پوهیږم چې څه وشول\n\nزما د ژوند ټول ارمانونه لکه د خزان پاڼې ورژیدل\nزړه مې له ډیره درده چاودي، نه پوهیږم چې څه وشول\n\nواجد به ستا په یاد کې تر څو پورې ژاړي او کړیږي\nخو ته هم نه یې خبر، نه پوهیږم چې څه وشول\n\n1401/6/29\n10:34"
         },
         {
-          "id": "poem-1795524763256",
-          "title": "لومړی دیدن",
+          "id": "poem-1795524808882",
+          "title": "آسمان",
           "category": "غزل",
-          "body": "اوف! د لومړي دیدن له خوند به درته څه ووایم\nپاس په هوا وم او د پښو لاندې مې ځمکه نه وه\n\nچې خپل پردو یوازې پریښودم نو وجه دا وه \nجیب مې خالي وو او بټوه له پیسو ډکه نه وه \n\nچې جیب د هر چا به وو ډک هغه ته ښه نڅیده\nزنده ګي ډمه وه یارانو ملایکه نه وه \n\nما خو له نازه په مخ درکړله تا شور جوړ کړلو \nد ناز څپیړه وه رنګ بدله وه څپیړه نه وه \n\nلږ پام وکړه او غوږ ونیسه دې زړه ته یې پام شه\nچې بیا نه شي مات دا ځل د کوم کوره نه وه \n\nڅه چې ستا پر مخ لیکلي دي ورته ګورم واجده\nدا کتاب دی د محبت او کومه بله پاڼه نه وه \n\n1401/5/23\n08:40 د شپې"
+          "body": "څه دروند اسمان دی راباندې، چې ژړل غواړي\nڅه رنګه باد دی لګیدلی، چې ښورل غواړي\n\nدا زما زړګی دومره خفه دی، چې بس څه ووایم\nپه سینه کې مې یوه غوټه ده، چې خلاصول غواړي\n\nستا د بېلتون په اور کې داسې سوځیدلی یمه\nچې مې وجود د سپینې واورې په څېر ویلې کول غواړي\n\nزما د ژوندون سفر دومره اوږد او ستړی شو\nچې د آرام یو لنډ تمځای او لږ ځنډول غواړي\n\nواجد یوازې په دې تمه ژوندی پاتې دی چې\nیوه ورځ به ته راشې، او لږ یې درملنه غواړي\n\n1401/6/28\n05:27"
+        },
+        {
+          "id": "poem-1795524792634",
+          "title": "سفر",
+          "category": "غزل",
+          "body": "سفر کوي ځي خو بیا هم دلته دی\nهغه زما زړګی دی خو بیا هم دلته دی\n\nزما د ژوند هره لحظه یې ده یاده\nچې وخت تیر شوی دی خو بیا هم دلته دی\n\nد هغه نوم مې په زړه کې کیندل شوی\nچې زخم جوړ شوی دی خو بیا هم دلته دی\n\nپه انتظار کې یې تیرې شوې شپې ورځې\nچې سبا راغلی دی خو بیا هم دلته دی\n\nواجده تل به دې یاد ساتمه په زړه\nچې ارمان پاتې دی خو بیا هم دلته دی\n\n1401/6/27\n07:45"
+        },
+        {
+          "id": "poem-1795524775148",
+          "title": "ژوند",
+          "category": "غزل",
+          "body": "دا ژوند څه عجیبه دی چې کله خوږ کله تریخ وي\nکله د خوښیو ډک وي او کله د غمو ورک وي\n\nکله د مینې په باد کې زړونه لکه پاڼې لړزیږي\nکله د بېلتون په اور کې ارمانونه ټول سوځیږي\n\nکله د امید ستوري په اسمان کې ځلیږي\nاو کله د ناامیدۍ تیاره هر څه پټوي\n\nخو واجده په دې ټولو لوړو ژورو کې هم\nد صبر او امید څراغ باید تل روښانه وساتو\n\n1401/6/25\n06:10"
+        },
+        {
+          "id": "poem-1795524758962",
+          "title": "بېلتون",
+          "category": "غزل",
+          "body": "د بېلتون په اور کې داسې سوځم لکه شمعه\nچې هره شېبه مې ویلې کیږي د وجود پلمه\n\nستا د یادونو په سیوري کې ناست یم یوازې\nچې هره خاطره دې راته کوي د ژوند قصه\n\nکاش چې بیا راشي هغه ښکلې او خواږه ورځې\nچې موږ دواړه وو خوشاله د مینې په دنیا کې\n\nخو اوس یوازې د انتظار او اوښکو ملګری یم\nچې واجده هر ماښام کوي د ستورو شمېرنه\n\n1401/6/22\n09:15"
         }
       ];
 
@@ -2217,7 +2542,7 @@
         name: "واجدالله روحاني",
         father: "د مامور صاحب مارزک زوی",
         bio: DEFAULT_BIO,
-        message: "",
+        message: "پښتو ادب او احساسات د «کړاوونه» په لمن کې خوندي دي.",
         image: DEFAULT_PHOTO
       };
 
@@ -2237,72 +2562,157 @@
         creation: "په دې کاریال کې غزلونه، نظمونه، ماهیې، ټپیزې، ټپې او بیتونه په جلا جلا برخو کې تنظیم شوي او د پښتو ژبې او ادب د خدمت په موخه جوړ شوي دي."
       };
 
-      const STORAGE_KEYS = {
-        poems: "karawona_poems_v2",
-        profile: "karawona_profile_v1",
-        social: "karawona_social_v1",
-        feedback: "karawona_feedback_v1",
-        appInfo: "karawona_app_info_v1",
-        theme: "karawona_theme_v1",
-        fontSize: "karawona_font_size_v1",
-        entered: "karawona_entered_v2",
-        lastNav: "karawona_last_nav_v2"
-      };
-
-      const welcomeScreen = /** @type {HTMLElement | null} */ (document.getElementById("welcome-screen"));
-      const appContent = /** @type {HTMLElement | null} */ (document.getElementById("app-content"));
-      const welcomeBackBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("welcome-back-btn"));
-      const startAppBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("start-app"));
-      const brandHome = /** @type {HTMLElement | null} */ (document.getElementById("brand-home"));
-      const headerBackBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("header-back-btn"));
-      const installAppBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("install-app-btn"));
-      const themeToggle = /** @type {HTMLButtonElement | null} */ (document.getElementById("theme-toggle"));
-
-      const categoryGridWrap = /** @type {HTMLElement | null} */ (document.getElementById("category-grid-wrap"));
-      const categoryView = /** @type {HTMLElement | null} */ (document.getElementById("category-view"));
-      const activeCategoryHeading = /** @type {HTMLElement | null} */ (document.getElementById("active-category-heading"));
-      const closeCategoryBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("close-category-btn"));
-      const poemListEl = /** @type {HTMLElement | null} */ (document.getElementById("poem-list"));
-
-      const poemReader = /** @type {HTMLElement | null} */ (document.getElementById("poem-reader"));
-      const backToListBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("back-to-list-btn"));
-      const readerCategoryLabel = /** @type {HTMLElement | null} */ (document.getElementById("reader-category-label"));
-      const poemTitleEl = /** @type {HTMLElement | null} */ (document.getElementById("poem-title"));
-      const poemContentEl = /** @type {HTMLElement | null} */ (document.getElementById("poem-content"));
-      const fontMinusBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("font-minus"));
-      const fontResetBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("font-reset"));
-      const fontPlusBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("font-plus"));
-      const sharePoemBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("share-poem-btn"));
-      const readerShareStatus = /** @type {HTMLElement | null} */ (document.getElementById("reader-share-status"));
-
-      const feedbackForm = /** @type {HTMLFormElement | null} */ (document.getElementById("feedback-form"));
-      const feedbackNameInput = /** @type {HTMLInputElement | null} */ (document.getElementById("feedback-name"));
-      const feedbackMessageInput = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("feedback-message"));
-      const feedbackStatus = /** @type {HTMLElement | null} */ (document.getElementById("feedback-status"));
-
-      /** @type {any} */
-      let deferredInstallPrompt = null;
-      let isHandlingPopState = false;
-
-      /** @type {NavStep[]} */
-      let navStack = [];
-
-      /** @type {string | null} */
-      let activeCategory = null;
-
-      /** @type {string | null} */
-      let activePoemId = null;
+      /**
+       * Fast SHA-256 hash using Web Crypto with deterministic fallback for offline/file environments
+       * @param {string} str
+       * @returns {Promise<string>}
+       */
+      async function hashSecret(str) {
+        try {
+          if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode("karawona_salt_v1::" + str);
+            const buf = await window.crypto.subtle.digest("SHA-256", data);
+            return Array.from(new Uint8Array(buf))
+              .map(function (b) { return b.toString(16).padStart(2, "0"); })
+              .join("");
+          }
+        } catch (err) {
+          // Fallback below
+        }
+        let h = 0x811c9dc5;
+        const input = "karawona_salt_v1::" + str;
+        for (let i = 0; i < input.length; i++) {
+          h ^= input.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return (h >>> 0).toString(16).padStart(8, "0");
+      }
 
       /**
-       * @param {string} str
-       * @returns {string}
+       * Reads persisted JSON from localStorage first, then falls back to IndexedDB
+       * @template T
+       * @param {string} key
+       * @param {T} fallback
+       * @returns {Promise<T>}
        */
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      async function loadPersistentData(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            await idbSet(key, parsed);
+            return parsed;
+          }
+        } catch (err) {
+          // Ignore localStorage read errors
+        }
+
+        const idbVal = await idbGet(key);
+        if (idbVal !== undefined && idbVal !== null) {
+          try {
+            localStorage.setItem(key, JSON.stringify(idbVal));
+          } catch (err) {}
+          return idbVal;
+        }
+
+        await savePersistentData(key, fallback);
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      /**
+       * Writes data to both localStorage and IndexedDB for permanent offline resilience
+       * @param {string} key
+       * @param {any} value
+       * @returns {Promise<void>}
+       */
+      async function savePersistentData(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+        await idbSet(key, value);
+      }
+
+      /**
+       * Hydrates all application data at startup
+       * @returns {Promise<void>}
+       */
+      async function hydrateState() {
+        const storedPoems = await loadPersistentData("karawona_poems", DEFAULT_POEMS);
+        state.poems = Array.isArray(storedPoems) ? storedPoems : JSON.parse(JSON.stringify(DEFAULT_POEMS));
+
+        const storedProfile = await loadPersistentData("karawona_profile", DEFAULT_PROFILE);
+        state.profile = Object.assign({}, DEFAULT_PROFILE, storedProfile || {});
+
+        const storedSocial = await loadPersistentData("karawona_social", DEFAULT_SOCIAL);
+        state.social = Object.assign({}, DEFAULT_SOCIAL, storedSocial || {});
+
+        const storedFeedback = await loadPersistentData("karawona_feedback", []);
+        state.feedback = Array.isArray(storedFeedback) ? storedFeedback : [];
+
+        const storedAppInfo = await loadPersistentData("karawona_app_info", DEFAULT_APP_INFO);
+        state.appInfo = Object.assign({}, DEFAULT_APP_INFO, storedAppInfo || {});
+
+        const existingPassHash = await loadPersistentData("karawona_admin_pass_hash", null);
+        if (!existingPassHash) {
+          const initialHash = await hashSecret(DEFAULT_ADMIN_PASS);
+          await savePersistentData("karawona_admin_pass_hash", initialHash);
+        }
+      }
+
+      /**
+       * @returns {PoemItem[]}
+       */
+      function getPoems() {
+        return state.poems;
+      }
+
+      /**
+       * @param {PoemItem[]} poems
+       * @returns {Promise<void>}
+       */
+      async function savePoems(poems) {
+        state.poems = poems;
+        await savePersistentData("karawona_poems", poems);
+      }
+
+      /**
+       * @returns {ProfileData}
+       */
+      function getProfile() {
+        return state.profile;
+      }
+
+      /**
+       * @returns {SocialData}
+       */
+      function getSocial() {
+        return state.social;
+      }
+
+      /**
+       * @returns {FeedbackItem[]}
+       */
+      function getFeedback() {
+        return state.feedback;
+      }
+
+      /**
+       * @param {FeedbackItem[]} items
+       * @returns {Promise<void>}
+       */
+      async function saveFeedback(items) {
+        state.feedback = items;
+        await savePersistentData("karawona_feedback", items);
+      }
+
+      /**
+       * @returns {AppInfoData}
+       */
+      function getAppInfo() {
+        return state.appInfo;
       }
 
       /**
@@ -2317,564 +2727,61 @@
       }
 
       /**
-       * @param {number} count
+       * @param {string} category
+       * @returns {PoemItem[]}
+       */
+      function getPoemsByCategory(category) {
+        return getPoems().filter(function (p) {
+          return p.category === category;
+        });
+      }
+
+      /**
+       * @param {string} poemId
+       * @returns {PoemItem | undefined}
+       */
+      function getPoemById(poemId) {
+        return getPoems().find(function (p) {
+          return p.id === poemId;
+        });
+      }
+
+      /**
+       * @param {string} text
        * @returns {string}
        */
-      function formatPoemCount(count) {
-        return count === 1 ? "۱ شعر" : toPashtoDigits(count) + " شعرونه";
+      function makeExcerpt(text) {
+        const clean = String(text || "").replace(/\s+/g, " ").trim();
+        if (!clean) return "";
+        return clean.length > 110 ? clean.slice(0, 110) + "..." : clean;
       }
 
       /**
        * @param {string} url
        * @returns {string}
        */
-      function normalizeExternalUrl(url) {
-        const clean = String(url || "").trim();
-        if (!clean) return "";
-        if (/^(https?:\/\/|mailto:|tel:)/i.test(clean)) return clean;
-        return "https://" + clean;
+      function sanitizeUrl(url) {
+        const trimmed = String(url || "").trim();
+        if (!trimmed) return "";
+        if (/^(https?:\/\/|mailto:|tel:|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(trimmed)) {
+          return trimmed;
+        }
+        if (/^[a-zA-Z0-9._/-]+\.(jpg|jpeg|png|webp|gif)$/i.test(trimmed)) {
+          return trimmed;
+        }
+        return "";
       }
 
       /**
-       * @param {string} text
-       * @returns {Promise<boolean>}
-       */
-      async function copyTextSafely(text) {
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            await navigator.clipboard.writeText(text);
-            return true;
-          }
-        } catch (err) {
-          // Fall back to textarea selection method
-        }
-
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-9999px";
-          ta.style.left = "-9999px";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          ta.setSelectionRange(0, ta.value.length);
-          const sel = window.getSelection();
-          if (sel) {
-            sel.removeAllRanges();
-            const range = document.createRange();
-            range.selectNodeContents(ta);
-            sel.addRange(range);
-          }
-          document.body.removeChild(ta);
-          return true;
-        } catch (err) {
-          return false;
-        }
-      }
-
-      /**
-       * @param {string} pageName
-       * @returns {HTMLElement | null}
-       */
-      function getPageEl(pageName) {
-        return document.querySelector('[data-page="' + pageName + '"]');
-      }
-
-      /**
-       * @param {string} pageName
-       * @returns {void}
-       */
-      function showOnlyPage(pageName) {
-        const pages = document.querySelectorAll("[data-page]");
-        pages.forEach(function (page) {
-          page.classList.remove("active-page");
-        });
-        const target = getPageEl(pageName);
-        if (target) {
-          target.classList.add("active-page");
-        }
-      }
-
-      /**
-       * @returns {void}
-       */
-      function hidePoetrySubViews() {
-        if (categoryGridWrap) categoryGridWrap.classList.remove("hidden");
-        if (categoryView) categoryView.classList.add("hidden");
-        if (poemReader) poemReader.classList.add("hidden");
-        if (readerShareStatus) readerShareStatus.textContent = "";
-      }
-
-      /**
-       * @returns {NavStep}
-       */
-      function getCurrentNavStep() {
-        if (welcomeScreen && !welcomeScreen.classList.contains("hidden")) {
-          return { kind: "welcome" };
-        }
-        const activePageEl = document.querySelector("[data-page].active-page");
-        const pageAttr = activePageEl ? activePageEl.getAttribute("data-page") || "main-menu" : "main-menu";
-
-        if (pageAttr === "poetry") {
-          if (poemReader && !poemReader.classList.contains("hidden") && activeCategory && activePoemId) {
-            return {
-              kind: "poem",
-              page: "poetry",
-              category: activeCategory,
-              poemId: activePoemId
-            };
-          }
-          if (categoryView && !categoryView.classList.contains("hidden") && activeCategory) {
-            return {
-              kind: "category",
-              page: "poetry",
-              category: activeCategory
-            };
-          }
-          return { kind: "page", page: "poetry" };
-        }
-
-        if (pageAttr === "main-menu") {
-          return { kind: "main-menu" };
-        }
-
-        return { kind: "page", page: pageAttr };
-      }
-
-      /**
-       * @param {NavStep} step
-       * @returns {string}
-       */
-      function stepSignature(step) {
-        return [
-          step.kind || "",
-          step.page || "",
-          step.category || "",
-          step.poemId || ""
-        ].join("::");
-      }
-
-      /**
-       * @param {NavStep} step
-       * @returns {void}
-       */
-      function persistCurrentStep(step) {
-        try {
-          sessionStorage.setItem(STORAGE_KEYS.lastNav, JSON.stringify(step));
-        } catch (err) {
-          // Ignore storage quota errors
-        }
-      }
-
-      /**
-       * @param {NavStep} step
-       * @param {boolean} [pushHistory]
-       * @returns {void}
-       */
-      function commitNavStep(step, pushHistory) {
-        const shouldPush = pushHistory !== false && !isHandlingPopState;
-        const currentTop = navStack.length > 0 ? navStack[navStack.length - 1] : null;
-
-        if (!currentTop || stepSignature(currentTop) !== stepSignature(step)) {
-          navStack.push(step);
-          if (shouldPush && window.history && typeof window.history.pushState === "function") {
-            try {
-              const hashPart = step.kind === "welcome"
-                ? "#welcome"
-                : step.kind === "main-menu"
-                  ? "#home"
-                  : "#" + encodeURIComponent(step.page || "home");
-              window.history.pushState(
-                { karawonaStep: step, stackIndex: navStack.length - 1 },
-                "",
-                window.location.pathname + window.location.search + hashPart
-              );
-            } catch (err) {
-              // Ignore history pushState errors in restricted environments
-            }
-          }
-        }
-
-        persistCurrentStep(step);
-      }
-
-      /**
-       * @param {boolean} [recordStep]
-       * @returns {void}
-       */
-      function openWelcomeScreen(recordStep) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.entered, "false");
-        } catch (err) {
-          // Ignore storage errors
-        }
-        activeCategory = null;
-        activePoemId = null;
-        if (welcomeScreen) welcomeScreen.classList.remove("hidden");
-        if (appContent) appContent.classList.add("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        if (recordStep !== false) {
-          commitNavStep({ kind: "welcome" }, true);
-        } else {
-          persistCurrentStep({ kind: "welcome" });
-        }
-      }
-
-      /**
-       * @param {boolean} [recordStep]
-       * @returns {void}
-       */
-      function enterMainApp(recordStep) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.entered, "true");
-        } catch (err) {
-          // Ignore storage errors
-        }
-        if (welcomeScreen) welcomeScreen.classList.add("hidden");
-        if (appContent) appContent.classList.remove("hidden");
-        activeCategory = null;
-        activePoemId = null;
-        hidePoetrySubViews();
-        showOnlyPage("main-menu");
-        renderStatistics();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        if (recordStep !== false) {
-          commitNavStep({ kind: "main-menu" }, true);
-        } else {
-          persistCurrentStep({ kind: "main-menu" });
-        }
-      }
-
-      /**
-       * @param {string} pageName
-       * @param {boolean} [recordStep]
-       * @returns {void}
-       */
-      function openPage(pageName, recordStep) {
-        if (welcomeScreen) welcomeScreen.classList.add("hidden");
-        if (appContent) appContent.classList.remove("hidden");
-
-        if (pageName === "poetry") {
-          activeCategory = null;
-          activePoemId = null;
-          hidePoetrySubViews();
-          renderCategoryCounts();
-        } else if (pageName === "about") {
-          renderPublicProfile();
-        } else if (pageName === "social") {
-          renderPublicSocial();
-        } else if (pageName === "statistics") {
-          renderStatistics();
-        } else if (pageName === "app-info") {
-          renderAppInfo();
-        }
-
-        showOnlyPage(pageName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        if (recordStep !== false) {
-          const step = /** @type {NavStep} */ (pageName === "main-menu"
-            ? { kind: "main-menu" }
-            : { kind: "page", page: pageName });
-          commitNavStep(step, true);
-        }
-      }
-
-      /**
-       * @returns {PoemItem[]}
-       */
-      function loadPoems() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.poems);
-          if (!raw) {
-            return DEFAULT_POEMS.slice();
-          }
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed) || parsed.length === 0) {
-            return DEFAULT_POEMS.slice();
-          }
-          return parsed;
-        } catch (err) {
-          return DEFAULT_POEMS.slice();
-        }
-      }
-
-      /**
-       * @returns {ProfileData}
-       */
-      function loadProfile() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.profile);
-          if (!raw) return Object.assign({}, DEFAULT_PROFILE);
-          const parsed = JSON.parse(raw);
-          return Object.assign({}, DEFAULT_PROFILE, parsed || {});
-        } catch (err) {
-          return Object.assign({}, DEFAULT_PROFILE);
-        }
-      }
-
-      /**
-       * @returns {SocialData}
-       */
-      function loadSocial() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.social);
-          if (!raw) return Object.assign({}, DEFAULT_SOCIAL);
-          const parsed = JSON.parse(raw);
-          return Object.assign({}, DEFAULT_SOCIAL, parsed || {});
-        } catch (err) {
-          return Object.assign({}, DEFAULT_SOCIAL);
-        }
-      }
-
-      /**
-       * @returns {FeedbackItem[]}
-       */
-      function loadFeedback() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.feedback);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      /**
-       * @param {FeedbackItem[]} list
-       * @returns {void}
-       */
-      function saveFeedback(list) {
-        try {
-          localStorage.setItem(STORAGE_KEYS.feedback, JSON.stringify(list));
-        } catch (err) {
-          // Ignore storage quota errors
-        }
-      }
-
-      /**
-       * @returns {AppInfoData}
-       */
-      function loadAppInfo() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.appInfo);
-          if (!raw) return Object.assign({}, DEFAULT_APP_INFO);
-          const parsed = JSON.parse(raw);
-          return Object.assign({}, DEFAULT_APP_INFO, parsed || {});
-        } catch (err) {
-          return Object.assign({}, DEFAULT_APP_INFO);
-        }
-      }
-
-      /**
-       * @param {string} categoryName
        * @returns {void}
        */
       function renderCategoryCounts() {
-        const poems = loadPoems();
         CATEGORIES.forEach(function (cat) {
           const el = document.getElementById("count-" + cat);
-          if (el) {
-            const count = poems.filter(function (p) {
-              return p.category === cat;
-            }).length;
-            el.textContent = formatPoemCount(count);
-          }
-        });
-      }
-
-      /**
-       * @param {string} categoryName
-       * @param {boolean} [recordStep]
-       * @returns {void}
-       */
-      function openCategory(categoryName, recordStep) {
-        activeCategory = categoryName;
-        activePoemId = null;
-        showOnlyPage("poetry");
-
-        if (categoryGridWrap) categoryGridWrap.classList.add("hidden");
-        if (poemReader) poemReader.classList.add("hidden");
-        if (categoryView) categoryView.classList.remove("hidden");
-
-        if (activeCategoryHeading) {
-          activeCategoryHeading.textContent = categoryName;
-        }
-
-        renderPoemList(categoryName);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        if (recordStep !== false) {
-          commitNavStep({ kind: "category", page: "poetry", category: categoryName }, true);
-        }
-      }
-
-      /**
-       * @param {string} categoryName
-       * @returns {void}
-       */
-      function renderPoemList(categoryName) {
-        if (!poemListEl) return;
-        const poems = loadPoems().filter(function (p) {
-          return p.category === categoryName;
-        });
-
-        poemListEl.innerHTML = "";
-
-        if (poems.length === 0) {
-          poemListEl.innerHTML =
-            '<div class="poem-item"><h3>په دې کټګورۍ کې لا شعر نشته</h3><p>په دې برخه کې به وروسته شعرونه اضافه شي.</p></div>';
-          return;
-        }
-
-        poems.forEach(function (poem) {
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = "poem-item";
-          const firstLine = (poem.body || "").split("\n").find(function (l) {
-            return l.trim().length > 0;
-          }) || "";
-
-          card.innerHTML =
-            "<h3>" + escapeHtml(poem.title || "بې عنوانه") + "</h3>" +
-            "<p>" + escapeHtml(firstLine) + "</p>";
-
-          card.addEventListener("click", function () {
-            openPoem(poem.id, true);
-          });
-
-          poemListEl.appendChild(card);
-        });
-      }
-
-      /**
-       * @param {string} poemId
-       * @param {boolean} [recordStep]
-       * @returns {void}
-       */
-      function openPoem(poemId, recordStep) {
-        const poems = loadPoems();
-        const poem = poems.find(function (p) {
-          return p.id === poemId;
-        });
-        if (!poem) return;
-
-        activePoemId = poem.id;
-        activeCategory = poem.category;
-        showOnlyPage("poetry");
-
-        if (categoryGridWrap) categoryGridWrap.classList.add("hidden");
-        if (categoryView) categoryView.classList.add("hidden");
-        if (poemReader) poemReader.classList.remove("hidden");
-
-        if (readerCategoryLabel) readerCategoryLabel.textContent = poem.category;
-        if (poemTitleEl) poemTitleEl.textContent = poem.title;
-        if (poemContentEl) poemContentEl.textContent = poem.body;
-        if (readerShareStatus) readerShareStatus.textContent = "";
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        if (recordStep !== false) {
-          commitNavStep({
-            kind: "poem",
-            page: "poetry",
-            category: poem.category,
-            poemId: poem.id
-          }, true);
-        }
-      }
-
-      /**
-       * @param {number} px
-       * @returns {void}
-       */
-      function setPoemFontSize(px) {
-        const clamped = Math.max(14, Math.min(30, px));
-        document.documentElement.style.setProperty("--poem-size", clamped + "px");
-        try {
-          localStorage.setItem(STORAGE_KEYS.fontSize, String(clamped));
-        } catch (err) {
-          // Ignore storage errors
-        }
-      }
-
-      /**
-       * @returns {void}
-       */
-      function initFontSize() {
-        try {
-          const saved = Number(localStorage.getItem(STORAGE_KEYS.fontSize));
-          if (saved >= 14 && saved <= 30) {
-            setPoemFontSize(saved);
-            return;
-          }
-        } catch (err) {
-          // Ignore storage errors
-        }
-        setPoemFontSize(16);
-      }
-
-      /**
-       * @returns {void}
-       */
-      function renderPublicProfile() {
-        const profile = loadProfile();
-        const photoEl = /** @type {HTMLImageElement | null} */ (document.getElementById("public-profile-photo"));
-        const nameEl = document.getElementById("public-profile-name");
-        const fatherEl = document.getElementById("public-profile-father");
-        const bioEl = document.getElementById("public-profile-bio");
-        const msgEl = document.getElementById("public-profile-message");
-
-        if (photoEl) {
-          photoEl.src = profile.image || DEFAULT_PHOTO;
-          photoEl.onerror = function () {
-            photoEl.onerror = null;
-            photoEl.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' rx='75' fill='%23222222'/%3E%3Ctext x='75' y='95' font-size='65' text-anchor='middle' fill='%23d6ad55'%3E✒%3C/text%3E%3C/svg%3E";
-          };
-        }
-        if (nameEl) nameEl.textContent = profile.name || DEFAULT_PROFILE.name;
-        if (fatherEl) fatherEl.textContent = profile.father || "";
-        if (bioEl) bioEl.textContent = profile.bio || DEFAULT_BIO;
-        if (msgEl) msgEl.textContent = profile.message || "";
-      }
-
-      /**
-       * @returns {void}
-       */
-      function renderPublicSocial() {
-        const social = loadSocial();
-        const container = document.getElementById("public-social-links");
-        if (!container) return;
-
-        /** @type {{label: string, icon: string, url: string}[]} */
-        const items = [
-          { label: "Facebook", icon: "📘", url: normalizeExternalUrl(social.facebook) },
-          { label: "YouTube", icon: "▶", url: normalizeExternalUrl(social.youtube) },
-          { label: "TikTok", icon: "🎵", url: normalizeExternalUrl(social.tiktok) },
-          { label: "WhatsApp", icon: "💬", url: normalizeExternalUrl(social.whatsapp) },
-          { label: "نوره اړیکه", icon: "🔗", url: normalizeExternalUrl(social.other) }
-        ].filter(function (item) {
-          return Boolean(item.url);
-        });
-
-        container.innerHTML = "";
-        if (items.length === 0) {
-          container.innerHTML = '<p style="text-align:center;color:var(--muted);">اوسمهال ټولنیز لینکونه نشته.</p>';
-          return;
-        }
-
-        items.forEach(function (item) {
-          const link = document.createElement("a");
-          link.className = "social-link";
-          link.href = item.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = item.icon + "  " + item.label;
-          container.appendChild(link);
+          if (!el) return;
+          const total = getPoemsByCategory(cat).length;
+          const word = total === 1 ? "شعر" : "شعرونه";
+          el.textContent = toPashtoDigits(total) + " " + word;
         });
       }
 
@@ -2882,416 +2789,1016 @@
        * @returns {void}
        */
       function renderStatistics() {
-        const poems = loadPoems();
+        const poems = getPoems();
         const totalEl = document.getElementById("total-poems");
         const breakdownEl = document.getElementById("category-statistics");
+        if (!totalEl || !breakdownEl) return;
 
-        if (totalEl) {
-          totalEl.textContent = toPashtoDigits(poems.length);
-        }
+        totalEl.textContent = toPashtoDigits(poems.length);
 
-        if (breakdownEl) {
-          breakdownEl.innerHTML = CATEGORIES.map(function (cat) {
-            const count = poems.filter(function (p) {
-              return p.category === cat;
-            }).length;
-            return "<div>• <strong>" + escapeHtml(cat) + ":</strong> " + formatPoemCount(count) + "</div>";
-          }).join("");
+        breakdownEl.innerHTML = CATEGORIES.map(function (cat) {
+          const count = getPoemsByCategory(cat).length;
+          const word = count === 1 ? "شعر" : "شعرونه";
+          return "<div><strong>" + cat + ":</strong> " + toPashtoDigits(count) + " " + word + "</div>";
+        }).join("");
+      }
+
+      /**
+       * @returns {void}
+       */
+      function renderProfile() {
+        const profile = getProfile();
+        const photoEl = /** @type {HTMLImageElement | null} */ (document.getElementById("public-profile-photo"));
+        const nameEl = document.getElementById("public-profile-name");
+        const fatherEl = document.getElementById("public-profile-father");
+        const bioEl = document.getElementById("public-profile-bio");
+        const msgEl = document.getElementById("public-profile-message");
+
+        if (photoEl) {
+          const safePhoto = sanitizeUrl(profile.image) || DEFAULT_PHOTO;
+          photoEl.onerror = function () {
+            this.onerror = null;
+            this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' rx='75' fill='%23222222'/%3E%3Ctext x='75' y='95' font-size='65' text-anchor='middle' fill='%23d6ad55'%3E✒%3C/text%3E%3C/svg%3E";
+          };
+          photoEl.src = safePhoto;
         }
+        if (nameEl) nameEl.textContent = profile.name || "واجدالله روحاني";
+        if (fatherEl) fatherEl.textContent = profile.father || "";
+        if (bioEl) bioEl.textContent = profile.bio || "";
+        if (msgEl) msgEl.textContent = profile.message || "";
+      }
+
+      /**
+       * @returns {void}
+       */
+      function renderSocial() {
+        const social = getSocial();
+        const container = document.getElementById("public-social-links");
+        if (!container) return;
+
+        /** @type {{key: keyof SocialData, label: string, icon: string}[]} */
+        const items = [
+          { key: "facebook", label: "Facebook", icon: "📘" },
+          { key: "youtube", label: "YouTube", icon: "▶️" },
+          { key: "tiktok", label: "TikTok", icon: "🎵" },
+          { key: "whatsapp", label: "WhatsApp", icon: "💬" },
+          { key: "other", label: "نور لینکونه", icon: "🔗" }
+        ];
+
+        const linksHtml = items
+          .map(function (item) {
+            const safeHref = sanitizeUrl(social[item.key]);
+            if (!safeHref) return "";
+            return (
+              '<a class="social-link depth-3d" data-tilt="true" href="' +
+              safeHref.replace(/"/g, "&quot;") +
+              '" target="_blank" rel="noopener noreferrer">' +
+              item.icon +
+              "  " +
+              item.label +
+              "</a>"
+            );
+          })
+          .filter(Boolean)
+          .join("");
+
+        container.innerHTML = linksHtml || '<p style="text-align:center;color:var(--muted);">اوسمهال کوم لینک نه دی ثبت شوی.</p>';
+        bindTiltEffects();
       }
 
       /**
        * @returns {void}
        */
       function renderAppInfo() {
-        const info = loadAppInfo();
+        const info = getAppInfo();
         const titleEl = document.getElementById("app-info-title");
         const descEl = document.getElementById("app-info-desc");
         const creationEl = document.getElementById("app-info-creation");
 
-        if (titleEl) titleEl.textContent = info.title || DEFAULT_APP_INFO.title;
-        if (descEl) descEl.textContent = info.description || DEFAULT_APP_INFO.description;
-        if (creationEl) creationEl.textContent = info.creation || DEFAULT_APP_INFO.creation;
-      }
-
-      /**
-       * @param {boolean} isLight
-       * @returns {void}
-       */
-      function applyTheme(isLight) {
-        document.body.classList.toggle("light-theme", isLight);
-        if (themeToggle) {
-          themeToggle.textContent = isLight ? "☾" : "☼";
-        }
-        try {
-          localStorage.setItem(STORAGE_KEYS.theme, isLight ? "light" : "dark");
-        } catch (err) {
-          // Ignore storage errors
-        }
+        if (titleEl) titleEl.textContent = info.title || "کړاوونه؛ د شعر او ادب کور";
+        if (descEl) descEl.textContent = info.description || "";
+        if (creationEl) creationEl.textContent = info.creation || "";
       }
 
       /**
        * @returns {void}
        */
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEYS.theme);
-          applyTheme(saved === "light");
-        } catch (err) {
-          applyTheme(false);
-        }
+      function refreshAllViews() {
+        renderCategoryCounts();
+        renderStatistics();
+        renderProfile();
+        renderSocial();
+        renderAppInfo();
+      }
+
+      // Navigation history stack
+      /** @type {NavStep[]} */
+      const navStack = [{ kind: "welcome" }];
+      /** @type {string | null} */
+      let currentCategory = null;
+      /** @type {string | null} */
+      let currentPoemId = null;
+
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const appContent = document.getElementById("app-content");
+      const pages = Array.from(document.querySelectorAll("[data-page]"));
+
+      const categoryGridWrap = document.getElementById("category-grid-wrap");
+      const categoryView = document.getElementById("category-view");
+      const activeCategoryHeading = document.getElementById("active-category-heading");
+      const poemListEl = document.getElementById("poem-list");
+      const poemReader = document.getElementById("poem-reader");
+      const readerCategoryLabel = document.getElementById("reader-category-label");
+      const poemTitleEl = document.getElementById("poem-title");
+      const poemContentEl = document.getElementById("poem-content");
+      const shareStatusEl = document.getElementById("reader-share-status");
+
+      /**
+       * @param {NavStep} a
+       * @param {NavStep} b
+       * @returns {boolean}
+       */
+      function isSameStep(a, b) {
+        if (!a || !b) return false;
+        return (
+          a.kind === b.kind &&
+          (a.page || "") === (b.page || "") &&
+          (a.category || null) === (b.category || null) &&
+          (a.poemId || null) === (b.poemId || null)
+        );
       }
 
       /**
        * @param {NavStep} step
        * @returns {void}
        */
-      function applyNavStep(step) {
-        if (!step) {
-          enterMainApp(false);
-          return;
+      function pushStep(step) {
+        const top = navStack[navStack.length - 1];
+        if (!isSameStep(top, step)) {
+          navStack.push(step);
         }
+      }
 
-        if (step.kind === "welcome") {
-          try {
-            localStorage.setItem(STORAGE_KEYS.entered, "false");
-          } catch (err) {
-            // Ignore storage errors
-          }
-          activeCategory = null;
-          activePoemId = null;
-          if (welcomeScreen) welcomeScreen.classList.remove("hidden");
-          if (appContent) appContent.classList.add("hidden");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          persistCurrentStep({ kind: "welcome" });
-          return;
-        }
-
-        try {
-          localStorage.setItem(STORAGE_KEYS.entered, "true");
-        } catch (err) {
-          // Ignore storage errors
-        }
-        if (welcomeScreen) welcomeScreen.classList.add("hidden");
-        if (appContent) appContent.classList.remove("hidden");
-
-        if (step.kind === "poem" && step.poemId) {
-          const poems = loadPoems();
-          const poem = poems.find(function (p) {
-            return p.id === step.poemId;
-          });
-          if (poem) {
-            openPoem(poem.id, false);
-            persistCurrentStep({
-              kind: "poem",
-              page: "poetry",
-              category: poem.category,
-              poemId: poem.id
-            });
-            return;
-          }
-          if (step.category) {
-            openCategory(step.category, false);
-            persistCurrentStep({ kind: "category", page: "poetry", category: step.category });
-            return;
-          }
-          openPage("poetry", false);
-          persistCurrentStep({ kind: "page", page: "poetry" });
-          return;
-        }
-
-        if (step.kind === "category" && step.category) {
-          openCategory(step.category, false);
-          persistCurrentStep({ kind: "category", page: "poetry", category: step.category });
-          return;
-        }
-
-        if (step.kind === "page" && step.page && step.page !== "main-menu") {
-          openPage(step.page, false);
-          persistCurrentStep({ kind: "page", page: step.page });
-          return;
-        }
-
-        activeCategory = null;
-        activePoemId = null;
-        hidePoetrySubViews();
-        showOnlyPage("main-menu");
-        renderStatistics();
+      /**
+       * @param {string} pageName
+       * @returns {void}
+       */
+      function showPageOnly(pageName) {
+        pages.forEach(function (sec) {
+          sec.classList.toggle("active-page", sec.getAttribute("data-page") === pageName);
+        });
         window.scrollTo({ top: 0, behavior: "smooth" });
-        persistCurrentStep({ kind: "main-menu" });
       }
 
       /**
        * @returns {void}
        */
-      function navigateBackStepByStep() {
-        const current = getCurrentNavStep();
+      function showCategoryGridOnly() {
+        currentCategory = null;
+        currentPoemId = null;
+        if (categoryGridWrap) categoryGridWrap.classList.remove("hidden");
+        if (categoryView) categoryView.classList.add("hidden");
+        if (poemReader) poemReader.classList.add("hidden");
+        if (shareStatusEl) shareStatusEl.textContent = "";
+      }
 
-        if (current.kind === "poem") {
-          const catToReturn = activeCategory || current.category;
-          if (catToReturn) {
-            openCategory(catToReturn, true);
-            return;
+      /**
+       * @param {string} category
+       * @returns {void}
+       */
+      function showCategoryListOnly(category) {
+        currentCategory = category;
+        currentPoemId = null;
+
+        if (categoryGridWrap) categoryGridWrap.classList.add("hidden");
+        if (poemReader) poemReader.classList.add("hidden");
+        if (categoryView) categoryView.classList.remove("hidden");
+        if (shareStatusEl) shareStatusEl.textContent = "";
+
+        if (activeCategoryHeading) {
+          activeCategoryHeading.textContent = category;
+        }
+
+        const items = getPoemsByCategory(category);
+        if (!poemListEl) return;
+
+        if (items.length === 0) {
+          poemListEl.innerHTML = '<div class="poem-item"><p>په دې کټګورۍ کې اوسمهال شعر نشته.</p></div>';
+          return;
+        }
+
+        poemListEl.innerHTML = items
+          .map(function (poem) {
+            return (
+              '<div class="poem-item depth-3d" data-tilt="true" data-poem-id="' +
+              String(poem.id).replace(/"/g, "&quot;") +
+              '">' +
+              "<h3>" +
+              (poem.title || "بې سرلیکه") +
+              "</h3>" +
+              "<p>" +
+              makeExcerpt(poem.body) +
+              "</p>" +
+              "</div>"
+            );
+          })
+          .join("");
+        bindTiltEffects();
+      }
+
+      /**
+       * @param {string} poemId
+       * @returns {void}
+       */
+      function showPoemReaderOnly(poemId) {
+        const poem = getPoemById(poemId);
+        if (!poem) return;
+
+        currentPoemId = poem.id;
+        currentCategory = poem.category;
+
+        if (categoryGridWrap) categoryGridWrap.classList.add("hidden");
+        if (categoryView) categoryView.classList.add("hidden");
+        if (poemReader) poemReader.classList.remove("hidden");
+        if (shareStatusEl) shareStatusEl.textContent = "";
+
+        if (readerCategoryLabel) readerCategoryLabel.textContent = poem.category;
+        if (poemTitleEl) poemTitleEl.textContent = poem.title || "بې سرلیکه";
+        if (poemContentEl) poemContentEl.textContent = poem.body || "";
+      }
+
+      /**
+       * @param {NavStep} step
+       * @returns {void}
+       */
+      function applyStep(step) {
+        if (!step || step.kind === "welcome") {
+          if (welcomeScreen) welcomeScreen.classList.remove("hidden");
+          if (appContent) appContent.classList.add("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        if (welcomeScreen) welcomeScreen.classList.add("hidden");
+        if (appContent) appContent.classList.remove("hidden");
+
+        if (step.kind === "main-menu") {
+          showPageOnly("main-menu");
+          return;
+        }
+
+        if (step.kind === "page" && step.page) {
+          showPageOnly(step.page);
+          if (step.page === "poetry") {
+            showCategoryGridOnly();
+          } else if (step.page === "statistics") {
+            renderStatistics();
+          } else if (step.page === "about") {
+            renderProfile();
+          } else if (step.page === "social") {
+            renderSocial();
+          } else if (step.page === "app-info") {
+            renderAppInfo();
           }
-          openPage("poetry", true);
           return;
         }
 
-        if (current.kind === "category") {
-          openPage("poetry", true);
+        if (step.kind === "category" && step.category) {
+          showPageOnly("poetry");
+          showCategoryListOnly(step.category);
           return;
         }
 
-        if (current.kind === "page" && current.page && current.page !== "main-menu") {
-          openPage("main-menu", true);
+        if (step.kind === "poem" && step.poemId) {
+          showPageOnly("poetry");
+          showPoemReaderOnly(step.poemId);
           return;
         }
 
-        if (current.kind === "main-menu") {
-          openWelcomeScreen(true);
-          return;
+        if (step.kind === "admin") {
+          showPageOnly("admin-portal");
+          syncAdminLoginUI();
         }
+      }
 
-        // Already on welcome screen: step back through previous session steps if any
+      /**
+       * @param {string} pageName
+       * @returns {void}
+       */
+      function openPage(pageName) {
+        const step = /** @type {NavStep} */ ({ kind: "page", page: pageName });
+        pushStep(step);
+        applyStep(step);
+      }
+
+      /**
+       * @param {string} category
+       * @returns {void}
+       */
+      function openCategory(category) {
+        const step = /** @type {NavStep} */ ({ kind: "category", category: category });
+        pushStep(step);
+        applyStep(step);
+      }
+
+      /**
+       * @param {string} poemId
+       * @returns {void}
+       */
+      function openPoem(poemId) {
+        const step = /** @type {NavStep} */ ({ kind: "poem", poemId: poemId });
+        pushStep(step);
+        applyStep(step);
+      }
+
+      /**
+       * @returns {void}
+       */
+      function goBack() {
         if (navStack.length > 1) {
           navStack.pop();
           const prev = navStack[navStack.length - 1];
-          if (prev && prev.kind !== "welcome") {
-            applyNavStep(prev);
-            return;
-          }
-        }
-
-        // If on welcome screen with no deeper history, allow natural browser back if available
-        if (window.history.length > 1) {
-          window.history.back();
+          applyStep(prev);
+        } else {
+          applyStep({ kind: "welcome" });
         }
       }
 
-      // Event bindings
-      if (welcomeBackBtn) {
-        welcomeBackBtn.addEventListener("click", function () {
-          navigateBackStepByStep();
-        });
+      // Secret admin route detector (#admin or ?admin=1) — never exposed in user UI
+      function checkSecretAdminRoute() {
+        const hash = (window.location.hash || "").toLowerCase();
+        const params = new URLSearchParams(window.location.search || "");
+        if (hash === "#admin" || hash === "#/admin" || params.get("admin") === "1") {
+          const step = /** @type {NavStep} */ ({ kind: "admin" });
+          pushStep(step);
+          applyStep(step);
+        }
       }
 
+      // Welcome & Header controls
+      const startAppBtn = document.getElementById("start-app");
       if (startAppBtn) {
         startAppBtn.addEventListener("click", function () {
-          enterMainApp(true);
+          const step = /** @type {NavStep} */ ({ kind: "main-menu" });
+          pushStep(step);
+          applyStep(step);
         });
       }
 
-      if (brandHome) {
-        brandHome.addEventListener("click", function () {
-          openPage("main-menu", true);
+      const brandHomeBtn = document.getElementById("brand-home");
+      if (brandHomeBtn) {
+        brandHomeBtn.addEventListener("click", function () {
+          const step = /** @type {NavStep} */ ({ kind: "main-menu" });
+          pushStep(step);
+          applyStep(step);
         });
       }
 
+      const welcomeBackBtn = document.getElementById("welcome-back-btn");
+      if (welcomeBackBtn) {
+        welcomeBackBtn.addEventListener("click", goBack);
+      }
+
+      const headerBackBtn = document.getElementById("header-back-btn");
       if (headerBackBtn) {
-        headerBackBtn.addEventListener("click", function () {
-          navigateBackStepByStep();
-        });
+        headerBackBtn.addEventListener("click", goBack);
       }
 
-      if (themeToggle) {
-        themeToggle.addEventListener("click", function () {
-          const nextLight = !document.body.classList.contains("light-theme");
-          applyTheme(nextLight);
-        });
-      }
-
-      if (installAppBtn) {
-        installAppBtn.addEventListener("click", async function () {
-          if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
-            try {
-              deferredInstallPrompt.prompt();
-              await deferredInstallPrompt.userChoice;
-              deferredInstallPrompt = null;
-              return;
-            } catch (err) {
-              // Fall back to helper message
-            }
-          }
-          alert("د براوزر له مینو (⋮ یا Share) څخه «Add to Home screen» یا «Install app» وټاکئ ترڅو کاریال په موبایل کې خوندي شي.");
-        });
-      }
-
-      window.addEventListener("beforeinstallprompt", function (/** @type {any} */ e) {
-        e.preventDefault();
-        deferredInstallPrompt = e;
+      document.querySelectorAll("[data-back]").forEach(function (btn) {
+        btn.addEventListener("click", goBack);
       });
 
       document.querySelectorAll("[data-open-page]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const targetPage = btn.getAttribute("data-open-page");
-          if (targetPage) {
-            openPage(targetPage, true);
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-back]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          navigateBackStepByStep();
+          const target = btn.getAttribute("data-open-page");
+          if (target) openPage(target);
         });
       });
 
       document.querySelectorAll(".category-card[data-category]").forEach(function (card) {
         card.addEventListener("click", function () {
           const cat = card.getAttribute("data-category");
-          if (cat) {
-            openCategory(cat, true);
-          }
+          if (cat) openCategory(cat);
         });
       });
 
+      if (poemListEl) {
+        poemListEl.addEventListener("click", function (e) {
+          const target = /** @type {HTMLElement | null} */ (e.target);
+          const item = target ? target.closest(".poem-item[data-poem-id]") : null;
+          if (!item) return;
+          const id = item.getAttribute("data-poem-id");
+          if (id) openPoem(id);
+        });
+      }
+
+      const closeCategoryBtn = document.getElementById("close-category-btn");
       if (closeCategoryBtn) {
         closeCategoryBtn.addEventListener("click", function () {
-          openPage("poetry", true);
+          openPage("poetry");
         });
       }
 
+      const backToListBtn = document.getElementById("back-to-list-btn");
       if (backToListBtn) {
         backToListBtn.addEventListener("click", function () {
-          if (activeCategory) {
-            openCategory(activeCategory, true);
+          if (currentCategory) {
+            openCategory(currentCategory);
           } else {
-            openPage("poetry", true);
+            openPage("poetry");
           }
         });
       }
 
-      if (fontMinusBtn) {
-        fontMinusBtn.addEventListener("click", function () {
-          const currentSize = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--poem-size")) || 16;
-          setPoemFontSize(currentSize - 2);
-        });
+      // Font sizing
+      let poemFontSize = 16;
+      try {
+        const savedSize = Number(localStorage.getItem("karawona_poem_size") || "16");
+        if (savedSize >= 13 && savedSize <= 34) {
+          poemFontSize = savedSize;
+          document.documentElement.style.setProperty("--poem-size", poemFontSize + "px");
+        }
+      } catch (err) {}
+
+      function setPoemFontSize(size) {
+        poemFontSize = Math.max(13, Math.min(34, size));
+        document.documentElement.style.setProperty("--poem-size", poemFontSize + "px");
+        try {
+          localStorage.setItem("karawona_poem_size", String(poemFontSize));
+        } catch (err) {}
       }
 
-      if (fontResetBtn) {
-        fontResetBtn.addEventListener("click", function () {
-          setPoemFontSize(16);
-        });
-      }
+      const fontMinusBtn = document.getElementById("font-minus");
+      const fontResetBtn = document.getElementById("font-reset");
+      const fontPlusBtn = document.getElementById("font-plus");
 
-      if (fontPlusBtn) {
-        fontPlusBtn.addEventListener("click", function () {
-          const currentSize = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--poem-size")) || 16;
-          setPoemFontSize(currentSize + 2);
-        });
-      }
+      if (fontMinusBtn) fontMinusBtn.addEventListener("click", function () { setPoemFontSize(poemFontSize - 2); });
+      if (fontResetBtn) fontResetBtn.addEventListener("click", function () { setPoemFontSize(16); });
+      if (fontPlusBtn) fontPlusBtn.addEventListener("click", function () { setPoemFontSize(poemFontSize + 2); });
 
+      // Share poem
+      const sharePoemBtn = document.getElementById("share-poem-btn");
       if (sharePoemBtn) {
         sharePoemBtn.addEventListener("click", async function () {
-          const title = poemTitleEl ? poemTitleEl.textContent || "" : "";
-          const body = poemContentEl ? poemContentEl.textContent || "" : "";
-          const shareText = (title ? title + "\n\n" : "") + body + "\n\n— کړاوونه";
+          if (!currentPoemId) return;
+          const poem = getPoemById(currentPoemId);
+          if (!poem) return;
 
-          if (navigator.share) {
-            try {
+          const shareText = (poem.title ? poem.title + "\n\n" : "") + poem.body + "\n\n— کړاوونه | د شعر او ادب کور";
+
+          try {
+            if (navigator.share) {
               await navigator.share({
-                title: title || "کړاوونه",
+                title: poem.title || "کړاوونه",
                 text: shareText
               });
-              if (readerShareStatus) readerShareStatus.textContent = "شعر شریک شو.";
+              if (shareStatusEl) shareStatusEl.textContent = "شعر شریک شو.";
               return;
-            } catch (err) {
-              // Fall back to clipboard / selection copy
             }
-          }
+          } catch (err) {}
 
-          const copied = await copyTextSafely(shareText);
-          if (readerShareStatus) {
-            readerShareStatus.textContent = copied
-              ? "د شعر متن کاپي شو؛ اوس یې شریکولی شئ."
-              : "شریکول ممکن نه شول.";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareText);
+              if (shareStatusEl) shareStatusEl.textContent = "شعر کاپي شو؛ اوس یې هر چېرې شریکولی شئ.";
+              return;
+            }
+          } catch (err) {}
+
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            if (shareStatusEl) shareStatusEl.textContent = "شعر کاپي شو.";
+          } catch (err) {
+            if (shareStatusEl) shareStatusEl.textContent = "کاپي کول ونه شول.";
           }
+          document.body.removeChild(ta);
         });
       }
 
-      if (feedbackForm) {
-        feedbackForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const nameVal = feedbackNameInput ? feedbackNameInput.value.trim() : "";
-          const msgVal = feedbackMessageInput ? feedbackMessageInput.value.trim() : "";
+      // Theme toggle
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      try {
+        if (localStorage.getItem("karawona_theme") === "light") {
+          document.body.classList.add("light-theme");
+          if (themeToggleBtn) themeToggleBtn.textContent = "☾";
+        }
+      } catch (err) {}
 
-          if (!msgVal) {
-            if (feedbackStatus) feedbackStatus.textContent = "مهرباني وکړئ خپل پیغام ولیکئ.";
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          document.body.classList.toggle("light-theme");
+          const isLight = document.body.classList.contains("light-theme");
+          themeToggleBtn.textContent = isLight ? "☾" : "☼";
+          try {
+            localStorage.setItem("karawona_theme", isLight ? "light" : "dark");
+          } catch (err) {}
+        });
+      }
+
+      // PWA Install prompt
+      /** @type {any} */
+      let deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      const installBtn = document.getElementById("install-app-btn");
+      if (installBtn) {
+        installBtn.addEventListener("click", async function () {
+          if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
+            deferredInstallPrompt.prompt();
+            try {
+              await deferredInstallPrompt.userChoice;
+            } catch (err) {}
+            deferredInstallPrompt = null;
+            return;
+          }
+          alert("د کاریال د خوندي کولو لپاره د براوزر له مینو څخه 'Add to Home Screen' یا 'Install App' وټاکئ؛ کاریال په افلاین ډول هم کار کوي.");
+        });
+      }
+
+      // Feedback form
+      const feedbackForm = /** @type {HTMLFormElement | null} */ (document.getElementById("feedback-form"));
+      const feedbackStatusEl = document.getElementById("feedback-status");
+      if (feedbackForm) {
+        feedbackForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nameInput = /** @type {HTMLInputElement | null} */ (document.getElementById("feedback-name"));
+          const msgInput = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("feedback-message"));
+
+          const name = nameInput ? nameInput.value.trim() : "";
+          const message = msgInput ? msgInput.value.trim() : "";
+
+          if (!message) {
+            if (feedbackStatusEl) feedbackStatusEl.textContent = "مهرباني وکړئ خپل پیغام ولیکئ.";
             return;
           }
 
-          const list = loadFeedback();
+          const list = getFeedback();
           list.unshift({
             id: "fb-" + Date.now(),
-            name: nameVal || "نامعلوم لوستونکی",
-            message: msgVal,
-            date: new Date().toLocaleDateString("ps-AF")
+            name: name || "ورور/خور (بې نومه)",
+            message: message,
+            date: new Date().toLocaleString("ps-AF")
           });
-          saveFeedback(list);
+          await saveFeedback(list);
 
-          if (feedbackNameInput) feedbackNameInput.value = "";
-          if (feedbackMessageInput) feedbackMessageInput.value = "";
-          if (feedbackStatus) feedbackStatus.textContent = "ستاسې نظر په بریالیتوب سره ثبت شو. مننه!";
+          feedbackForm.reset();
+          if (feedbackStatusEl) {
+            feedbackStatusEl.textContent = "مننه! ستاسې نظر په افلاین ډول خوندي شو.";
+          }
+          renderAdminFeedbacks();
         });
       }
 
-      // Mobile / browser physical back button support step by step
-      window.addEventListener("popstate", function (event) {
-        isHandlingPopState = true;
-        try {
-          if (navStack.length > 1) {
-            navStack.pop();
-            const targetStep = navStack[navStack.length - 1];
-            applyNavStep(targetStep);
-          } else if (event.state && event.state.karawonaStep) {
-            applyNavStep(event.state.karawonaStep);
-          } else {
-            const current = getCurrentNavStep();
-            if (current.kind !== "welcome") {
-              navigateBackStepByStep();
-            }
-          }
-        } finally {
-          isHandlingPopState = false;
+      // =========================================================================
+      // SECRET ADMIN LOGIC (Only reachable via #admin or ?admin=1)
+      // =========================================================================
+      const adminLoginBox = document.getElementById("admin-login-box");
+      const adminDashboard = document.getElementById("admin-dashboard");
+      const adminPassInput = /** @type {HTMLInputElement | null} */ (document.getElementById("admin-pass-input"));
+      const adminLoginBtn = document.getElementById("admin-login-btn");
+      const adminLoginStatus = document.getElementById("admin-login-status");
+      const adminExitBtn = document.getElementById("admin-exit-btn");
+
+      function syncAdminLoginUI() {
+        if (!adminLoginBox || !adminDashboard) return;
+        if (state.adminAuthenticated) {
+          adminLoginBox.classList.add("hidden");
+          adminDashboard.classList.remove("hidden");
+          populateAdminForms();
+          renderAdminPoemsList();
+          renderAdminFeedbacks();
+        } else {
+          adminLoginBox.classList.remove("hidden");
+          adminDashboard.classList.add("hidden");
         }
+      }
+
+      if (adminLoginBtn) {
+        adminLoginBtn.addEventListener("click", async function () {
+          const entered = adminPassInput ? adminPassInput.value : "";
+          if (!entered) {
+            if (adminLoginStatus) adminLoginStatus.textContent = "مهرباني وکړئ پټ رمز ولیکئ.";
+            return;
+          }
+          const storedHash = await loadPersistentData("karawona_admin_pass_hash", null);
+          const enteredHash = await hashSecret(entered);
+          if (storedHash && enteredHash === storedHash) {
+            state.adminAuthenticated = true;
+            if (adminPassInput) adminPassInput.value = "";
+            if (adminLoginStatus) adminLoginStatus.textContent = "";
+            syncAdminLoginUI();
+          } else {
+            if (adminLoginStatus) adminLoginStatus.textContent = "پټ رمز سم نه دی.";
+          }
+        });
+      }
+
+      if (adminExitBtn) {
+        adminExitBtn.addEventListener("click", function () {
+          state.adminAuthenticated = false;
+          syncAdminLoginUI();
+          const menuStep = /** @type {NavStep} */ ({ kind: "main-menu" });
+          pushStep(menuStep);
+          applyStep(menuStep);
+        });
+      }
+
+      // Admin tabs
+      document.querySelectorAll(".admin-tab-btn[data-admin-tab]").forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          const targetTab = tabBtn.getAttribute("data-admin-tab");
+          document.querySelectorAll(".admin-tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b === tabBtn);
+          });
+          ["poems", "profile", "feedbacks", "backup"].forEach(function (name) {
+            const el = document.getElementById("admin-tab-" + name);
+            if (el) el.classList.toggle("hidden", name !== targetTab);
+          });
+        });
       });
 
-      // Initial startup: show welcome screen and prepare history stack
-      initTheme();
-      initFontSize();
-      renderCategoryCounts();
-      renderPublicProfile();
-      renderPublicSocial();
-      renderStatistics();
-      renderAppInfo();
+      // Poem CRUD in Admin
+      const adminPoemFormTitle = document.getElementById("admin-poem-form-title");
+      const adminPoemTitle = /** @type {HTMLInputElement | null} */ (document.getElementById("admin-poem-title"));
+      const adminPoemCategory = /** @type {HTMLSelectElement | null} */ (document.getElementById("admin-poem-category"));
+      const adminPoemBody = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("admin-poem-body"));
+      const adminSavePoemBtn = document.getElementById("admin-save-poem-btn");
+      const adminCancelEditBtn = document.getElementById("admin-cancel-edit-btn");
+      const adminPoemStatus = document.getElementById("admin-poem-status");
+      const adminPoemSearch = /** @type {HTMLInputElement | null} */ (document.getElementById("admin-poem-search"));
+      const adminPoemFilter = /** @type {HTMLSelectElement | null} */ (document.getElementById("admin-poem-filter"));
+      const adminPoemsList = document.getElementById("admin-poems-list");
 
-      /** @type {NavStep} */
-      const initialStep = { kind: "welcome" };
-      try {
-        localStorage.setItem(STORAGE_KEYS.entered, "false");
-      } catch (err) {
-        // Ignore storage errors
+      function resetPoemEditor() {
+        state.editingPoemId = null;
+        if (adminPoemFormTitle) adminPoemFormTitle.textContent = "نوی شعر اضافه کول";
+        if (adminPoemTitle) adminPoemTitle.value = "";
+        if (adminPoemBody) adminPoemBody.value = "";
+        if (adminCancelEditBtn) adminCancelEditBtn.classList.add("hidden");
       }
-      if (welcomeScreen) welcomeScreen.classList.remove("hidden");
-      if (appContent) appContent.classList.add("hidden");
-      navStack = [initialStep];
-      persistCurrentStep(initialStep);
 
-      if (window.history && typeof window.history.replaceState === "function") {
-        try {
-          window.history.replaceState(
-            { karawonaStep: initialStep, stackIndex: 0 },
-            "",
-            window.location.pathname + window.location.search + "#welcome"
-          );
-        } catch (err) {
-          // Ignore replaceState errors
+      if (adminCancelEditBtn) {
+        adminCancelEditBtn.addEventListener("click", function () {
+          resetPoemEditor();
+          if (adminPoemStatus) adminPoemStatus.textContent = "";
+        });
+      }
+
+      if (adminSavePoemBtn) {
+        adminSavePoemBtn.addEventListener("click", async function () {
+          const title = adminPoemTitle ? adminPoemTitle.value.trim() : "";
+          const category = adminPoemCategory ? adminPoemCategory.value : "غزل";
+          const body = adminPoemBody ? adminPoemBody.value.trim() : "";
+
+          if (!body) {
+            if (adminPoemStatus) adminPoemStatus.textContent = "د شعر متن اړین دی.";
+            return;
+          }
+
+          const poems = getPoems().slice();
+          if (state.editingPoemId) {
+            const idx = poems.findIndex(function (p) { return p.id === state.editingPoemId; });
+            if (idx !== -1) {
+              poems[idx] = {
+                id: poems[idx].id,
+                title: title || category,
+                category: category,
+                body: body
+              };
+            }
+            if (adminPoemStatus) adminPoemStatus.textContent = "شعر په بریالیتوب ایدیت او خوندي شو.";
+          } else {
+            poems.unshift({
+              id: "poem-" + Date.now(),
+              title: title || category,
+              category: category,
+              body: body
+            });
+            if (adminPoemStatus) adminPoemStatus.textContent = "نوی شعر زیات او په افلاین ډول خوندي شو.";
+          }
+
+          await savePoems(poems);
+          refreshAllViews();
+          renderAdminPoemsList();
+          resetPoemEditor();
+        });
+      }
+
+      function renderAdminPoemsList() {
+        if (!adminPoemsList) return;
+        const q = adminPoemSearch ? adminPoemSearch.value.trim().toLowerCase() : "";
+        const catFilter = adminPoemFilter ? adminPoemFilter.value : "ALL";
+
+        const filtered = getPoems().filter(function (p) {
+          const matchCat = catFilter === "ALL" || p.category === catFilter;
+          const matchQ =
+            !q ||
+            String(p.title || "").toLowerCase().includes(q) ||
+            String(p.body || "").toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          adminPoemsList.innerHTML = '<p class="status-note">کوم شعر ونه موندل شو.</p>';
+          return;
+        }
+
+        adminPoemsList.innerHTML = filtered
+          .map(function (p) {
+            return (
+              '<div class="admin-poem-row">' +
+              '<div class="admin-poem-meta">' +
+              "<strong>" +
+              (p.title || "بې سرلیکه") +
+              "</strong>" +
+              "<small>" +
+              p.category +
+              " — " +
+              makeExcerpt(p.body) +
+              "</small>" +
+              "</div>" +
+              '<div class="admin-actions-row">' +
+              '<button class="outline-button" data-edit-poem="' +
+              p.id +
+              '" type="button">ایدیت</button>' +
+              '<button class="danger-button" data-del-poem="' +
+              p.id +
+              '" type="button">حذف</button>' +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      if (adminPoemSearch) adminPoemSearch.addEventListener("input", renderAdminPoemsList);
+      if (adminPoemFilter) adminPoemFilter.addEventListener("change", renderAdminPoemsList);
+
+      if (adminPoemsList) {
+        adminPoemsList.addEventListener("click", async function (e) {
+          const target = /** @type {HTMLElement | null} */ (e.target);
+          if (!target) return;
+
+          const editId = target.getAttribute("data-edit-poem");
+          if (editId) {
+            const poem = getPoemById(editId);
+            if (!poem) return;
+            state.editingPoemId = poem.id;
+            if (adminPoemFormTitle) adminPoemFormTitle.textContent = "د شعر ایدیت کول";
+            if (adminPoemTitle) adminPoemTitle.value = poem.title || "";
+            if (adminPoemCategory) adminPoemCategory.value = poem.category || "غزل";
+            if (adminPoemBody) adminPoemBody.value = poem.body || "";
+            if (adminCancelEditBtn) adminCancelEditBtn.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+
+          const delId = target.getAttribute("data-del-poem");
+          if (delId) {
+            if (!confirm("ایا ډاډه یاست چې دا شعر حذف کړئ؟")) return;
+            const next = getPoems().filter(function (p) { return p.id !== delId; });
+            await savePoems(next);
+            refreshAllViews();
+            renderAdminPoemsList();
+            if (adminPoemStatus) adminPoemStatus.textContent = "شعر حذف شو.";
+          }
+        });
+      }
+
+      // Admin Profile & Social Editor
+      function populateAdminForms() {
+        const p = getProfile();
+        const s = getSocial();
+
+        const setVal = function (id, val) {
+          const el = /** @type {HTMLInputElement | HTMLTextAreaElement | null} */ (document.getElementById(id));
+          if (el) el.value = val || "";
+        };
+
+        setVal("admin-profile-name", p.name);
+        setVal("admin-profile-father", p.father);
+        setVal("admin-profile-image", p.image);
+        setVal("admin-profile-bio", p.bio);
+        setVal("admin-profile-message", p.message);
+
+        setVal("admin-social-fb", s.facebook);
+        setVal("admin-social-tt", s.tiktok);
+        setVal("admin-social-wa", s.whatsapp);
+        setVal("admin-social-yt", s.youtube);
+        setVal("admin-social-other", s.other);
+      }
+
+      const adminSaveProfileBtn = document.getElementById("admin-save-profile-btn");
+      const adminProfileStatus = document.getElementById("admin-profile-status");
+      if (adminSaveProfileBtn) {
+        adminSaveProfileBtn.addEventListener("click", async function () {
+          const getVal = function (id) {
+            const el = /** @type {HTMLInputElement | HTMLTextAreaElement | null} */ (document.getElementById(id));
+            return el ? el.value.trim() : "";
+          };
+
+          const nextProfile = {
+            name: getVal("admin-profile-name") || "واجدالله روحاني",
+            father: getVal("admin-profile-father"),
+            image: getVal("admin-profile-image") || DEFAULT_PHOTO,
+            bio: getVal("admin-profile-bio"),
+            message: getVal("admin-profile-message")
+          };
+
+          const nextSocial = {
+            facebook: getVal("admin-social-fb"),
+            tiktok: getVal("admin-social-tt"),
+            whatsapp: getVal("admin-social-wa"),
+            youtube: getVal("admin-social-yt"),
+            other: getVal("admin-social-other")
+          };
+
+          state.profile = nextProfile;
+          state.social = nextSocial;
+          await savePersistentData("karawona_profile", nextProfile);
+          await savePersistentData("karawona_social", nextSocial);
+
+          refreshAllViews();
+          if (adminProfileStatus) {
+            adminProfileStatus.textContent = "پېژندنه او ټولنیز لینکونه په افلاین ډول خوندي شول.";
+          }
+        });
+      }
+
+      // Admin Feedbacks List
+      const adminFeedbacksList = document.getElementById("admin-feedbacks-list");
+      const adminClearFeedbacksBtn = document.getElementById("admin-clear-feedbacks-btn");
+
+      function renderAdminFeedbacks() {
+        if (!adminFeedbacksList) return;
+        const list = getFeedback();
+        if (list.length === 0) {
+          adminFeedbacksList.innerHTML = '<p class="status-note">هیڅ نظر نه دی ثبت شوی.</p>';
+          return;
+        }
+        adminFeedbacksList.innerHTML = list
+          .map(function (item) {
+            return (
+              '<div class="feedback-entry">' +
+              "<small><strong>" +
+              (item.name || "کاروونکی") +
+              "</strong> • " +
+              (item.date || "") +
+              "</small>" +
+              "<p>" +
+              (item.message || "") +
+              "</p>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      if (adminClearFeedbacksBtn) {
+        adminClearFeedbacksBtn.addEventListener("click", async function () {
+          if (!confirm("ایا ټول ثبت شوي نظرونه پاک کړئ؟")) return;
+          await saveFeedback([]);
+          renderAdminFeedbacks();
+        });
+      }
+
+      // Backup Export / Import & Password Change
+      const adminExportBtn = document.getElementById("admin-export-btn");
+      const adminImportTriggerBtn = document.getElementById("admin-import-trigger-btn");
+      const adminImportFile = /** @type {HTMLInputElement | null} */ (document.getElementById("admin-import-file"));
+      const adminBackupStatus = document.getElementById("admin-backup-status");
+
+      if (adminExportBtn) {
+        adminExportBtn.addEventListener("click", function () {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            poems: getPoems(),
+            profile: getProfile(),
+            social: getSocial(),
+            feedback: getFeedback(),
+            appInfo: getAppInfo()
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "karawona-backup-" + Date.now() + ".json";
+          a.click();
+          URL.revokeObjectURL(url);
+          if (adminBackupStatus) adminBackupStatus.textContent = "JSON بیک اپ ډاونلوډ شو.";
+        });
+      }
+
+      if (adminImportTriggerBtn && adminImportFile) {
+        adminImportTriggerBtn.addEventListener("click", function () {
+          adminImportFile.click();
+        });
+
+        adminImportFile.addEventListener("change", async function () {
+          const file = adminImportFile.files && adminImportFile.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed.poems)) {
+              await savePoems(parsed.poems);
+            }
+            if (parsed.profile && typeof parsed.profile === "object") {
+              state.profile = Object.assign({}, DEFAULT_PROFILE, parsed.profile);
+              await savePersistentData("karawona_profile", state.profile);
+            }
+            if (parsed.social && typeof parsed.social === "object") {
+              state.social = Object.assign({}, DEFAULT_SOCIAL, parsed.social);
+              await savePersistentData("karawona_social", state.social);
+            }
+            if (Array.isArray(parsed.feedback)) {
+              await saveFeedback(parsed.feedback);
+            }
+            refreshAllViews();
+            renderAdminPoemsList();
+            renderAdminFeedbacks();
+            if (adminBackupStatus) adminBackupStatus.textContent = "بیک اپ په بریالیتوب وارد او خوندي شو.";
+          } catch (err) {
+            if (adminBackupStatus) adminBackupStatus.textContent = "د JSON فایل لوستل ناکام شول.";
+          }
+          adminImportFile.value = "";
+        });
+      }
+
+      const adminChangePassBtn = document.getElementById("admin-change-pass-btn");
+      const adminNewPass = /** @type {HTMLInputElement | null} */ (document.getElementById("admin-new-pass"));
+      const adminPassStatus = document.getElementById("admin-pass-status");
+
+      if (adminChangePassBtn) {
+        adminChangePassBtn.addEventListener("click", async function () {
+          const nextPass = adminNewPass ? adminNewPass.value : "";
+          if (!nextPass || nextPass.length < 6) {
+            if (adminPassStatus) adminPassStatus.textContent = "نوی رمز باید لږ تر لږه ۶ توري ولري.";
+            return;
+          }
+          const nextHash = await hashSecret(nextPass);
+          await savePersistentData("karawona_admin_pass_hash", nextHash);
+          if (adminNewPass) adminNewPass.value = "";
+          if (adminPassStatus) adminPassStatus.textContent = "نوی پټ رمز په خوندي ډول بدل شو.";
+        });
+      }
+
+      // Subtle interactive 3D tilt for cards
+      function bindTiltEffects() {
+        document.querySelectorAll('[data-tilt="true"]').forEach(function (el) {
+          if (el.getAttribute("data-tilt-bound") === "1") return;
+          el.setAttribute("data-tilt-bound", "1");
+
+          el.addEventListener("pointermove", function (/** @type {PointerEvent} */ ev) {
+            if (ev.pointerType !== "mouse") return;
+            const rect = el.getBoundingClientRect();
+            const relX = (ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+            const relY = (ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+            const rotateY = relX * 5;
+            const rotateX = -relY * 5;
+            /** @type {HTMLElement} */ (el).style.transform =
+              "perspective(1000px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translateY(-2px)";
+          });
+
+          el.addEventListener("pointerleave", function () {
+            /** @type {HTMLElement} */ (el).style.transform = "";
+          });
+        });
+      }
+
+      // Offline / Online status indicator
+      const offlineBadge = document.getElementById("offline-status-badge");
+      function syncNetworkBadge() {
+        if (!offlineBadge) return;
+        if (navigator.onLine) {
+          offlineBadge.textContent = "⚡ افلاین چمتو • انلاین همغږی";
+        } else {
+          offlineBadge.textContent = "📴 بشپړ افلاین حالت فعال دی";
         }
       }
+      window.addEventListener("online", syncNetworkBadge);
+      window.addEventListener("offline", syncNetworkBadge);
+      window.addEventListener("hashchange", checkSecretAdminRoute);
 
-      registerOfflineServiceWorkerAndCache();
+      // Hydrate, render, activate offline engine, and start
+      await hydrateState();
+      refreshAllViews();
+      bindTiltEffects();
+      syncNetworkBadge();
+      applyStep(navStack[0]);
+      checkSecretAdminRoute();
+      await registerOfflineServiceWorkerAndCache();
     });
   </script>
-
 </body>
 </html> 
